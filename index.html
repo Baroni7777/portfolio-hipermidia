@@ -649,8 +649,8 @@
     .vbtn svg { grid-area: 1 / 1; }
     .vtext { font-family: var(--mono); font-size: .74rem; }
     .vplayer .i-pause, .vplayer .i-x { display: none; }
-    .vplayer.playing #vPlay .i-play { display: none; }
-    .vplayer.playing #vPlay .i-pause { display: block; }
+    .vplayer.playing [data-r="play"] .i-play { display: none; }
+    .vplayer.playing [data-r="play"] .i-pause { display: block; }
     .vplayer.muted .i-x { display: block; }
     .vplayer.muted .i-wave { display: none; }
 
@@ -1424,48 +1424,7 @@
             <span class="bar-meta">DaVinci Resolve · 720p · 24 fps</span>
           </div>
 
-          <div class="vplayer" id="vplayer" tabindex="0" role="region" aria-label="Player de vídeo. Atalhos: espaço, setas, J, L, M e F.">
-            <video id="videoEl" preload="metadata" playsinline></video>
-
-            <button class="vbig" id="vBig" type="button" aria-label="Reproduzir vídeo">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>
-            </button>
-            <div class="vspin" aria-hidden="true"></div>
-            <div class="verror" id="vError" hidden>
-              <p>Não foi possível carregar o vídeo.<br><small>Confira se o arquivo está em VideoRenatoDavinci/Video_renato2.mp4</small></p>
-            </div>
-
-            <div class="vcontrols">
-              <div class="vbar" id="vBar" role="slider" tabindex="0" aria-label="Posição do vídeo"
-                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
-                <div class="vbuf" id="vBuf"></div>
-                <div class="vfill" id="vFill"></div>
-                <span class="vtip" id="vTip">0:00</span>
-              </div>
-
-              <div class="vrow">
-                <button class="vbtn" id="vPlay" type="button" aria-label="Reproduzir ou pausar">
-                  <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>
-                  <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>
-                </button>
-                <button class="vbtn vtext" id="vBack" type="button" aria-label="Voltar 10 segundos">−10s</button>
-                <button class="vbtn vtext" id="vFwd" type="button" aria-label="Avançar 10 segundos">+10s</button>
-                <button class="vbtn" id="vMute" type="button" aria-label="Ativar ou desativar o som">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path class="i-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="i-x" d="m16 9 6 6m0-6-6 6"/></svg>
-                </button>
-                <input class="vvol" id="vVol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
-                <span class="vtime"><span id="vCur">0:00</span> / <span id="vDur">--:--</span></span>
-                <span class="vspacer"></span>
-                <button class="vbtn vtext" id="vSpeed" type="button" aria-label="Velocidade de reprodução">1x</button>
-                <button class="vbtn" id="vPip" type="button" aria-label="Picture-in-picture">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="6" height="5" rx="1" fill="currentColor"/></svg>
-                </button>
-                <button class="vbtn" id="vFull" type="button" aria-label="Tela cheia">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
+          <div class="vplayer" data-video="principal" tabindex="0" role="region" aria-label="Player de vídeo. Atalhos: espaço, setas, J, L, M e F."></div>
 
           <div class="video-info">
             <div>
@@ -1477,7 +1436,7 @@
               <div class="tags">
                 <span class="tag">DaVinci Resolve</span><span class="tag">Chroma key</span>
                 <span class="tag">Composição</span><span class="tag">Cortes</span>
-                <span class="tag">Efeitos</span><span class="tag">H.264 · 1080p</span>
+                <span class="tag">Efeitos</span><span class="tag">H.264 · 720p</span>
               </div>
             </div>
             <dl class="shortcuts" aria-label="Atalhos de teclado">
@@ -1496,9 +1455,30 @@
           <div class="window-bar">
             <span class="lights"><i></i><i></i><i></i></span>
             <span class="file">PropagandaIF.mp4</span>
-            <span class="bar-meta">Propaganda institucional · IF</span>
+            <span class="bar-meta">Propaganda IF · 720p · 30 fps</span>
           </div>
-          <video class="video-simples" src="PropagandaIf/PropagandaIF.mp4" controls preload="metadata" playsinline style="display:block;width:100%;max-height:78vh;background:#000"></video>
+          <div class="vplayer" data-video="propaganda" tabindex="0" role="region" aria-label="Player de vídeo. Atalhos: espaço, setas, J, L, M e F."></div>
+
+          <div class="video-info">
+            <div>
+              <h3>Propaganda do IF</h3>
+              <p>
+                Vídeo de propaganda do IF produzido na disciplina de Hipermídia e Multimídia,
+                exibido com o mesmo player do vídeo anterior.
+              </p>
+              <div class="tags">
+                <span class="tag">Vídeo</span><span class="tag">Propaganda</span>
+                <span class="tag">H.264 · 720p</span><span class="tag">1:30</span>
+              </div>
+            </div>
+            <dl class="shortcuts" aria-label="Atalhos de teclado">
+              <div><dt><kbd>espaço</kbd></dt><dd>play / pausa</dd></div>
+              <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>± 5 s</dd></div>
+              <div><dt><kbd>J</kbd> <kbd>L</kbd></dt><dd>± 10 s</dd></div>
+              <div><dt><kbd>M</kbd></dt><dd>mudo</dd></div>
+              <div><dt><kbd>F</kbd></dt><dd>tela cheia</dd></div>
+            </dl>
+          </div>
         </div>
 
         <!-- ---------- JINGLE ---------- -->
@@ -1678,9 +1658,15 @@
       portfolioUrl: "https://SEU-SITE-AQUI.com",
 
       // Vídeo da seção midia/ (arquivo dentro da pasta do projeto)
-      video: {
-        arquivo: "VideoRenatoDavinci/Video_renato2.mp4",
-        capa: "VideoRenatoDavinci/capa.jpg" // quadro da abertura, extraído com ffmpeg
+      videos: {
+        principal: {
+          arquivo: "VideoRenatoDavinci/Video_renato2.mp4",
+          capa: "VideoRenatoDavinci/capa.jpg" // quadro da abertura, extraído com ffmpeg
+        },
+        propaganda: {
+          arquivo: "PropagandaIf/PropagandaIF.mp4",
+          capa: "PropagandaIf/capa.jpg"
+        }
       },
 
       cvPdfUrl: "COLE_AQUI_O_LINK_DO_CURRICULO_PDF",
@@ -2245,17 +2231,67 @@
        tela cheia e atalhos de teclado. Os controles somem sozinhos
        enquanto o vídeo toca e o mouse está parado.
        ------------------------------------------------------------ */
-    function setupVideo() {
-      const cfg   = CONFIG.video;
-      const box   = $("#vplayer");
-      const video = $("#videoEl");
-      const bar   = $("#vBar");
-      const fill  = $("#vFill");
-      const buf   = $("#vBuf");
-      const tip   = $("#vTip");
-      const cur   = $("#vCur");
-      const dur   = $("#vDur");
-      const vol   = $("#vVol");
+    const VIDEO_TPL = `            <video data-r="video" preload="metadata" playsinline></video>
+
+            <button class="vbig" data-r="big" type="button" aria-label="Reproduzir vídeo">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>
+            </button>
+            <div class="vspin" aria-hidden="true"></div>
+            <div class="verror" data-r="error" hidden>
+              <p>Não foi possível carregar o vídeo.<br><small data-r="errpath"></small></p>
+            </div>
+
+            <div class="vcontrols">
+              <div class="vbar" data-r="bar" role="slider" tabindex="0" aria-label="Posição do vídeo"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
+                <div class="vbuf" data-r="buf"></div>
+                <div class="vfill" data-r="fill"></div>
+                <span class="vtip" data-r="tip">0:00</span>
+              </div>
+
+              <div class="vrow">
+                <button class="vbtn" data-r="play" type="button" aria-label="Reproduzir ou pausar">
+                  <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>
+                  <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>
+                </button>
+                <button class="vbtn vtext" data-r="back" type="button" aria-label="Voltar 10 segundos">−10s</button>
+                <button class="vbtn vtext" data-r="fwd" type="button" aria-label="Avançar 10 segundos">+10s</button>
+                <button class="vbtn" data-r="mute" type="button" aria-label="Ativar ou desativar o som">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path class="i-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="i-x" d="m16 9 6 6m0-6-6 6"/></svg>
+                </button>
+                <input class="vvol" data-r="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+                <span class="vtime"><span data-r="cur">0:00</span> / <span data-r="dur">--:--</span></span>
+                <span class="vspacer"></span>
+                <button class="vbtn vtext" data-r="speed" type="button" aria-label="Velocidade de reprodução">1x</button>
+                <button class="vbtn" data-r="pip" type="button" aria-label="Picture-in-picture">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="6" height="5" rx="1" fill="currentColor"/></svg>
+                </button>
+                <button class="vbtn" data-r="full" type="button" aria-label="Tela cheia">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                </button>
+              </div>
+            </div>
+`;
+
+    function setupVideos() {
+      document.querySelectorAll(".vplayer[data-video]").forEach(box => {
+        const cfg = CONFIG.videos[box.dataset.video];
+        box.innerHTML = VIDEO_TPL;
+        montarPlayerVideo(box, cfg);
+      });
+    }
+
+    function montarPlayerVideo(box, cfg) {
+      const $ = k => box.querySelector(`[data-r="${k}"]`);
+      const video = $("video");
+      $("errpath").textContent = `Confira se o arquivo está em ${cfg.arquivo}`;
+      const bar   = $("bar");
+      const fill  = $("fill");
+      const buf   = $("buf");
+      const tip   = $("tip");
+      const cur   = $("cur");
+      const dur   = $("dur");
+      const vol   = $("vol");
 
       video.poster = cfg.capa;
       video.src = cfg.arquivo;
@@ -2263,12 +2299,12 @@
       const alternar = () => (video.paused ? video.play() : video.pause());
       const pular = s => { video.currentTime = Math.min(video.duration || 0, Math.max(0, video.currentTime + s)); atualizar(); };
 
-      $("#vBig").addEventListener("click", alternar);
-      $("#vPlay").addEventListener("click", alternar);
+      $("big").addEventListener("click", alternar);
+      $("play").addEventListener("click", alternar);
       video.addEventListener("click", alternar);
       video.addEventListener("dblclick", telaCheia);
-      $("#vBack").addEventListener("click", () => pular(-10));
-      $("#vFwd").addEventListener("click", () => pular(10));
+      $("back").addEventListener("click", () => pular(-10));
+      $("fwd").addEventListener("click", () => pular(10));
 
       // estado visual
       video.addEventListener("play",    () => { box.classList.add("playing", "started"); acordar(); });
@@ -2276,7 +2312,7 @@
       video.addEventListener("waiting", () => box.classList.add("buffering"));
       video.addEventListener("playing", () => box.classList.remove("buffering"));
       video.addEventListener("canplay", () => box.classList.remove("buffering"));
-      video.addEventListener("error",   () => { $("#vError").hidden = false; });
+      video.addEventListener("error",   () => { $("error").hidden = false; });
       video.addEventListener("loadedmetadata", () => { dur.textContent = fmtTempo(video.duration); });
       video.addEventListener("timeupdate", atualizar);
       video.addEventListener("progress", carregadoAte);
@@ -2314,7 +2350,7 @@
         vol.value = video.muted ? 0 : video.volume;
       }
       vol.addEventListener("input", () => { video.volume = Number(vol.value); video.muted = video.volume === 0; });
-      $("#vMute").addEventListener("click", () => {
+      $("mute").addEventListener("click", () => {
         if (video.muted || video.volume === 0) { video.muted = false; if (video.volume === 0) video.volume = 0.6; }
         else video.muted = true;
       });
@@ -2322,13 +2358,13 @@
 
       // velocidade
       const velocidades = [1, 1.25, 1.5, 2, 0.75];
-      $("#vSpeed").addEventListener("click", e => {
+      $("speed").addEventListener("click", e => {
         video.playbackRate = velocidades[(velocidades.indexOf(video.playbackRate) + 1) % velocidades.length];
         e.currentTarget.textContent = `${video.playbackRate}x`;
       });
 
       // picture-in-picture
-      const pip = $("#vPip");
+      const pip = $("pip");
       if (!document.pictureInPictureEnabled) pip.hidden = true;
       pip.addEventListener("click", () => {
         if (document.pictureInPictureElement) document.exitPictureInPicture();
@@ -2341,7 +2377,7 @@
         else if (box.requestFullscreen) box.requestFullscreen();
         else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); // iPhone
       }
-      $("#vFull").addEventListener("click", telaCheia);
+      $("full").addEventListener("click", telaCheia);
       document.addEventListener("fullscreenchange", () => box.classList.toggle("full", document.fullscreenElement === box));
 
       // esconder controles quando o mouse fica parado
@@ -2366,7 +2402,7 @@
         else if (k === "l") pular(10);
         else if (k === "arrowup") { video.muted = false; video.volume = Math.min(1, video.volume + 0.1); }
         else if (k === "arrowdown") video.volume = Math.max(0, video.volume - 0.1);
-        else if (k === "m") $("#vMute").click();
+        else if (k === "m") $("mute").click();
         else if (k === "f") telaCheia();
         else return;
         e.preventDefault();
@@ -2638,7 +2674,7 @@
     $("#footerYear").textContent = new Date().getFullYear();
     setupAudios();
     setupJingle();
-    setupVideo();
+    setupVideos();
     setupLinks();
     setupRoles();
     setupExtensao();
