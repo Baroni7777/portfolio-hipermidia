@@ -1,0 +1,79 @@
+/* =========================================================
+   JOGO — corrida 3D com Three.js (Jogo/corrida.css)
+   ========================================================= */
+.game-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.game-stage canvas { display: block; width: 100%; height: 100%; }
+
+.hud {
+  position: absolute;
+  top: 12px; left: 12px; right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: .74rem;
+}
+.hud span {
+  background: rgba(11,14,20,.78);
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  padding: 4px 10px;
+  color: var(--muted);
+}
+.hud b { color: var(--text); margin-left: 6px; font-weight: 700; }
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(11,14,20,.74);
+  backdrop-filter: blur(3px);
+}
+.game-overlay.oculto { display: none; }
+.ov-title { margin: 0; font-family: var(--mono); font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; }
+.ov-text { margin: 0 0 8px; color: var(--muted); max-width: 440px; }
+.ov-text kbd, .how kbd {
+  font-family: var(--mono);
+  font-size: .78em;
+  padding: 1px 6px;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.game-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.game-controls .comment { font-size: .74rem; text-align: center; }
+.pad { min-width: 72px; justify-content: center; font-size: 1rem; }
+
+.how { margin-top: 16px; padding: 16px 20px; }
+.how summary { cursor: pointer; font-family: var(--mono); font-size: .86rem; color: var(--blue); }
+.how ol { margin: 14px 0 0; padding-left: 22px; display: grid; gap: 8px; color: var(--muted); font-size: .93rem; }
+.how ol b { color: var(--text); font-family: var(--mono); font-weight: 500; }
+
+@media (max-width: 680px) {
+  .game-stage { aspect-ratio: 3 / 4; }
+  .game-controls .comment { display: none; }
+  .pad { flex: 1; height: 52px; }
+}

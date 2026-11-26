@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alexandre Baroni — desenvolvedor web, QA e automação com IA. Portfólio, currículo multimídia e histórico da atividade de extensão." />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>Alexandre Baroni · dev portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       TOKENS — tema escuro inspirado em editores de código
+       ========================================================= */
+    :root {
+      --bg:        #0b0e14;
+      --bg-2:      #0f131a;
+      --panel:     #121720;
+      --panel-2:   #161c26;
+      --line:      #1f2733;
+      --line-2:    #2a3442;
+      --text:      #e6edf3;
+      --muted:     #8b97a6;
+      --faint:     #5b6676;
+
+      --green:     #7ee787;
+      --blue:      #79c0ff;
+      --purple:    #d2a8ff;
+      --orange:    #ffa657;
+      --pink:      #ff7b72;
+      --yellow:    #e3b341;
+      --string:    #a5d6ff;
+
+      --accent:    var(--green);
+      --radius:    10px;
+      --max:       1160px;
+
+      --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent 75%);
+    }
+
+    ::selection { background: rgba(126,231,135,.28); color: #fff; }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    code, .mono { font-family: var(--mono); }
+
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+
+    /* =========================================================
+       NAV — barra de abas estilo editor
+       ========================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11,14,20,.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      width: min(var(--max), calc(100% - 40px));
+      margin-inline: auto;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: .95rem;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .brand .tilde { color: var(--green); }
+    .brand .path  { color: var(--muted); }
+
+    .tabs {
+      display: flex;
+      align-items: stretch;
+      height: 100%;
+      margin-left: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 14px;
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    .tab:hover { color: var(--text); background: rgba(255,255,255,.03); }
+    .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+    .tab .ext { font-size: .7rem; }
+    .ext-md   { color: var(--blue); }
+    .ext-log  { color: var(--yellow); }
+    .ext-git  { color: var(--orange); }
+    .ext-dir  { color: var(--purple); }
+    .ext-sh   { color: var(--green); }
+
+    /* =========================================================
+       ELEMENTOS COMUNS
+       ========================================================= */
+    .section { padding: 96px 0; }
+    .section + .section { border-top: 1px dashed var(--line); }
+
+    .sec-head { margin-bottom: 40px; max-width: 760px; }
+
+    .sec-label {
+      font-family: var(--mono);
+      font-size: .82rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sec-label .num { color: var(--faint); }
+
+    .sec-head h2 {
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+    }
+
+    .sec-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+    .comment { color: var(--faint); font-family: var(--mono); }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line-2);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: .84rem;
+      font-weight: 500;
+      transition: border-color .15s, background .15s, transform .15s;
+    }
+    .btn:hover { border-color: var(--muted); background: #1b2230; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #06210c;
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: #95eea0; border-color: #95eea0; }
+    .btn-sm { height: 34px; padding: 0 12px; font-size: .78rem; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line-2);
+      background: rgba(255,255,255,.025);
+      color: #c9d4e0;
+      font-family: var(--mono);
+      font-size: .74rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* janela de editor reutilizável */
+    .window {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px -30px rgba(0,0,0,.7);
+    }
+    .window-bar {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: .76rem;
+      color: var(--muted);
+    }
+    .lights { display: flex; gap: 6px; margin-right: 8px; }
+    .lights i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-2); }
+    .lights i:nth-child(1) { background: #ff5f57; }
+    .lights i:nth-child(2) { background: #febc2e; }
+    .lights i:nth-child(3) { background: #28c840; }
+    .window-bar .file { color: var(--text); }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+    .hero { padding: 88px 0 80px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.02fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-grid > *, .about-grid > *, .contact-grid > * { min-width: 0; }
+
+    .hello {
+      font-family: var(--mono);
+      color: var(--green);
+      font-size: .92rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--mono);
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      margin: 0 0 18px;
+    }
+    .hero h1 .last { color: var(--muted); }
+
+    .role-line {
+      font-family: var(--mono);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text);
+      margin-bottom: 22px;
+      min-height: 1.7em;
+    }
+    .role-line .kw { color: var(--pink); }
+    .role-line #roleText { color: var(--blue); }
+    .caret {
+      display: inline-block;
+      width: .6em;
+      height: 1.1em;
+      background: var(--green);
+      vertical-align: -3px;
+      margin-left: 2px;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-sub { color: var(--muted); max-width: 540px; margin: 0 0 30px; font-size: 1.05rem; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 34px;
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(126,231,135,.6);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      70%  { box-shadow: 0 0 0 8px rgba(126,231,135,0); }
+      100% { box-shadow: 0 0 0 0 rgba(126,231,135,0); }
+    }
+
+    /* código com numeração de linhas */
+    .code {
+      margin: 0;
+      padding: 18px 0;
+      font-family: var(--mono);
+      font-size: .86rem;
+      line-height: 1.75;
+      counter-reset: ln;
+      overflow-x: auto;
+    }
+    .code .l {
+      display: block;
+      padding: 0 20px 0 0;
+      white-space: pre;
+    }
+    .code .l::before {
+      counter-increment: ln;
+      content: counter(ln);
+      display: inline-block;
+      width: 46px;
+      padding-right: 18px;
+      text-align: right;
+      color: #3b4554;
+      user-select: none;
+    }
+    .code .l.hl { background: rgba(121,192,255,.06); }
+    .c-k { color: var(--pink); }
+    .c-v { color: var(--blue); }
+    .c-p { color: var(--text); }
+    .c-s { color: var(--string); }
+    .c-n { color: var(--orange); }
+    .c-c { color: var(--faint); font-style: italic; }
+    .c-f { color: var(--purple); }
+
+    .statusbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 6px 14px;
+      background: #0d2a17;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: #a7e9b0;
+    }
+    .statusbar span + span { margin-left: 14px; }
+
+    /* =========================================================
+       SOBRE
+       ========================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .readme { padding: 28px; }
+    .readme h3 {
+      margin: 0 0 4px;
+      font-family: var(--mono);
+      font-size: 1.15rem;
+    }
+    .readme h3::before { content: "# "; color: var(--faint); }
+    .readme p { color: var(--muted); margin: 10px 0 0; }
+
+    .readme ul {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 8px;
+      font-size: .94rem;
+    }
+    .readme li { display: flex; gap: 10px; color: #c9d4e0; }
+    .readme li::before { content: "-"; color: var(--green); font-family: var(--mono); }
+
+    .audio {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line-2);
+      background: var(--bg-2);
+    }
+    .audio-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: .82rem;
+      margin-bottom: 12px;
+    }
+    .audio-head .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
+    .audio-head small { color: var(--muted); margin-left: auto; }
+
+    .audio-head .dot.live { animation: pulse-red 1.4s infinite; }
+    @keyframes pulse-red {
+      0%   { box-shadow: 0 0 0 0 rgba(255,123,114,.6); }
+      70%  { box-shadow: 0 0 0 7px rgba(255,123,114,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,123,114,0); }
+    }
+
+    .player { display: flex; align-items: center; gap: 14px; }
+
+    .play {
+      flex: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--green);
+      color: #06210c;
+      display: grid;
+      place-items: center;
+      transition: transform .15s, background .15s;
+    }
+    .play:hover:not(:disabled) { transform: scale(1.06); background: #95eea0; }
+    .play:disabled { opacity: .45; cursor: wait; }
+    .play svg { grid-area: 1 / 1; }
+    .play .i-pause, .play.playing .i-play { display: none; }
+    .play.playing .i-pause { display: block; }
+    .play .i-play { margin-left: 3px; }
+
+    .wave-wrap { flex: 1; min-width: 0; }
+    .wave {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      touch-action: none;
+      border-radius: 4px;
+    }
+    .wave i {
+      flex: 1;
+      min-width: 1px;
+      height: calc(var(--h, .3) * 100%);
+      border-radius: 2px;
+      background: var(--line-2);
+      transition: background .12s, height .4s ease;
+    }
+    .wave:hover i { background: #364253; }
+    .wave i.on, .wave:hover i.on { background: var(--green); }
+    .wave.loading i { animation: wave-load 1.2s ease-in-out infinite; animation-delay: calc(var(--d) * 30ms); }
+    @keyframes wave-load { 50% { opacity: .35; } }
+
+    .audio-time {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    .audio-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip {
+      font-family: var(--mono);
+      font-size: .72rem;
+      padding: 3px 10px;
+      border: 1px solid var(--line-2);
+      border-radius: 6px;
+      background: var(--panel-2);
+      color: var(--muted);
+      transition: color .15s, border-color .15s;
+    }
+    .chip:hover { color: var(--text); border-color: var(--muted); }
+    .chip[aria-pressed="true"] { color: var(--yellow); }
+    .audio-tools .push { margin-left: auto; }
+    .audio-tools .push ~ .push { margin-left: 0; }
+
+    /* =========================================================
+       MÍDIA — subtítulos, player de vídeo e jingle
+       ========================================================= */
+    .sub-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 44px 0 14px;
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .sec-head + .sub-head { margin-top: 0; }
+    .sub-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    .bar-meta { margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .vplayer {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+      user-select: none;
+    }
+    .vplayer:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 0; }
+    .vplayer video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .vplayer.full { aspect-ratio: auto; width: 100vw; height: 100vh; }
+    .vplayer.idle { cursor: none; }
+
+    .vbig {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 78px;
+      height: 78px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(126,231,135,.94);
+      color: #06210c;
+      display: grid;
+      place-items: center;
+      padding-left: 4px;
+      box-shadow: 0 0 0 10px rgba(126,231,135,.16), 0 20px 50px rgba(0,0,0,.5);
+      transition: transform .2s, opacity .2s;
+    }
+    .vbig:hover { transform: scale(1.07); }
+    .vplayer.playing .vbig { opacity: 0; transform: scale(.85); pointer-events: none; }
+
+    .vspin {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.2);
+      border-top-color: var(--green);
+      animation: spin .8s linear infinite;
+      display: none;
+      pointer-events: none;
+    }
+    .vplayer.buffering.playing .vspin { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .verror {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+      background: rgba(0,0,0,.85);
+      color: var(--yellow);
+      font-family: var(--mono);
+      font-size: .9rem;
+    }
+    .verror small { color: var(--muted); }
+
+    .vcontrols {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 36px 12px 8px;
+      background: linear-gradient(transparent, rgba(0,0,0,.88));
+      transition: opacity .25s;
+    }
+    .vplayer:not(.started) .vcontrols { opacity: 0; pointer-events: none; }
+    .vplayer:not(.started):hover .vcontrols,
+    .vplayer:not(.started):focus-within .vcontrols { opacity: 1; pointer-events: auto; }
+    .vplayer.idle .vcontrols { opacity: 0; }
+
+    .vbar {
+      position: relative;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .vbar::before, .vbuf, .vfill {
+      position: absolute;
+      left: 0;
+      height: 4px;
+      border-radius: 2px;
+      transition: height .12s;
+    }
+    .vbar::before { content: ""; right: 0; background: rgba(255,255,255,.18); }
+    .vbuf  { width: 0; background: rgba(255,255,255,.32); }
+    .vfill { width: 0; background: var(--green); }
+    .vfill::after {
+      content: "";
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--green);
+      transform: translateY(-50%) scale(0);
+      transition: transform .12s;
+    }
+    .vbar:hover::before, .vbar:hover .vbuf, .vbar:hover .vfill,
+    .vbar:focus-visible::before, .vbar:focus-visible .vbuf, .vbar:focus-visible .vfill { height: 6px; }
+    .vbar:hover .vfill::after, .vbar:focus-visible .vfill::after { transform: translateY(-50%) scale(1); }
+
+    .vtip {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      transform: translateX(-50%);
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(11,14,20,.92);
+      border: 1px solid var(--line-2);
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--text);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .12s;
+    }
+    .vbar:hover .vtip { opacity: 1; }
+
+    .vrow { display: flex; align-items: center; gap: 2px; margin-top: 4px; }
+    .vbtn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+    }
+    .vbtn:hover { background: rgba(255,255,255,.12); }
+    .vbtn svg { grid-area: 1 / 1; }
+    .vtext { font-family: var(--mono); font-size: .74rem; }
+    .vplayer .i-pause, .vplayer .i-x { display: none; }
+    .vplayer.playing #vPlay .i-play { display: none; }
+    .vplayer.playing #vPlay .i-pause { display: block; }
+    .vplayer.muted .i-x { display: block; }
+    .vplayer.muted .i-wave { display: none; }
+
+    .vvol { width: 76px; accent-color: var(--green); cursor: pointer; }
+    .vtime { margin-left: 8px; font-family: var(--mono); font-size: .76rem; color: #d0d8e2; white-space: nowrap; }
+    .vspacer { flex: 1; }
+
+    .video-info {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      padding: 20px 22px 22px;
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .video-info h3 { margin: 0 0 6px; font-family: var(--mono); font-size: 1.05rem; }
+    .video-info p { margin: 0 0 14px; color: var(--muted); font-size: .94rem; max-width: 640px; }
+
+    .shortcuts { margin: 0; display: grid; gap: 6px; align-content: start; font-size: .8rem; }
+    .shortcuts div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; }
+    .shortcuts dt { text-align: right; }
+    .shortcuts dd { margin: 0; color: var(--muted); font-family: var(--mono); font-size: .74rem; }
+    .shortcuts kbd {
+      font-family: var(--mono);
+      font-size: .7rem;
+      padding: 1px 6px;
+      border: 1px solid var(--line-2);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    .jingle { display: grid; grid-template-columns: 1fr 1.05fr; gap: 16px; align-items: start; }
+    .jingle > * { min-width: 0; }
+    .jingle-info { padding: 24px; }
+    .jingle-info h3 { margin: 0 0 6px; font-family: var(--mono); font-size: 1.05rem; }
+    .jingle-info > p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .jingle-info .audio { margin: 18px 0 18px; }
+    .reqs { font-size: .74rem; margin-bottom: 8px; }
+    .jingle-links { margin-top: 16px; }
+
+    .roteiro { list-style: none; margin: 0; padding: 10px; display: grid; gap: 2px; }
+    .roteiro button {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      font-size: .92rem;
+      line-height: 1.5;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .roteiro button:hover { background: var(--panel-2); color: var(--text); }
+    .roteiro .t { font-family: var(--mono); font-size: .74rem; color: var(--faint); padding-top: 2px; }
+    .roteiro .b { display: block; font-family: var(--mono); font-size: .7rem; color: var(--blue); margin-bottom: 2px; }
+    .roteiro .nota { display: block; font-family: var(--mono); font-size: .7rem; color: var(--yellow); margin-top: 3px; }
+    .roteiro li.passado button { color: #b3bdc9; }
+    .roteiro li.ativo button {
+      border-color: rgba(126,231,135,.45);
+      background: rgba(126,231,135,.07);
+      color: var(--text);
+    }
+    .roteiro li.ativo .t { color: var(--green); }
+
+    @media (max-width: 960px) {
+      .jingle { grid-template-columns: 1fr; }
+      .video-info { grid-template-columns: 1fr; }
+      .shortcuts { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .shortcuts div { grid-template-columns: auto 1fr; }
+    }
+    @media (max-width: 680px) {
+      .vvol, #vBack, #vFwd, #vPip { display: none; }
+      .vbig { width: 62px; height: 62px; }
+      .bar-meta { display: none; }
+    }
+
+    .drive-player {
+      width: 100%;
+      height: 90px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--panel-2);
+      margin-top: 12px;
+    }
+    .audio-help { display: none; color: var(--yellow); font-size: .85rem; margin-top: 8px; }
+
+    .skills { display: grid; gap: 12px; }
+
+    .skill {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 16px 18px;
+    }
+    .skill-name {
+      font-family: var(--mono);
+      font-size: .82rem;
+      color: var(--blue);
+      padding-top: 3px;
+    }
+    .skill-name::before { content: "./"; color: var(--faint); }
+
+    /* =========================================================
+       TRAJETÓRIA
+       ========================================================= */
+    .career { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .career-item { padding: 22px; position: relative; display: flex; flex-direction: column; }
+    .career-item .step {
+      font-family: var(--mono);
+      font-size: .74rem;
+      color: var(--faint);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .career-item .step b { color: var(--yellow); font-weight: 500; }
+    .career-item h3 { margin: 0 0 8px; font-size: 1.02rem; line-height: 1.35; }
+    .career-item p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .career-item.now { border-color: rgba(126,231,135,.45); }
+    .career-item.now .step b { color: var(--green); }
+
+    /* =========================================================
+       EXTENSÃO — git log
+       ========================================================= */
+    .ext-top {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi { padding: 16px 18px; }
+    .kpi strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .kpi span { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+
+    .gitlog .window-bar { justify-content: space-between; }
+
+    .filters { display: flex; gap: 4px; flex-wrap: wrap; }
+    .filter {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .74rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .filter:hover { color: var(--text); }
+    .filter.active { border-color: var(--line-2); background: var(--panel-2); color: var(--text); }
+
+    .cmd {
+      padding: 14px 20px 4px;
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .cmd .ps { color: var(--green); }
+
+    .commits { list-style: none; margin: 0; padding: 8px 20px 18px; }
+
+    .commit {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 14px;
+      position: relative;
+    }
+    .commit::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--line-2);
+    }
+    .commit:first-child::before { top: 22px; }
+    .commit:last-child::before { bottom: calc(100% - 22px); }
+
+    .node {
+      position: relative;
+      z-index: 1;
+      width: 12px;
+      height: 12px;
+      margin: 17px 0 0 5px;
+      border-radius: 50%;
+      background: var(--bg-2);
+      border: 2px solid var(--c, var(--blue));
+    }
+    .commit.head .node { background: var(--c, var(--green)); box-shadow: 0 0 0 4px rgba(126,231,135,.15); }
+
+    .commit-body {
+      padding: 12px 0 16px;
+      border-bottom: 1px solid var(--line);
+      min-width: 0;
+    }
+    .commit:last-child .commit-body { border-bottom: 0; }
+
+    .commit-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      font-family: var(--mono);
+      font-size: .86rem;
+    }
+    .hash { color: var(--yellow); }
+    .ref {
+      font-size: .72rem;
+      color: var(--blue);
+    }
+    .ref b { color: var(--green); font-weight: 500; }
+    .type { color: var(--c, var(--blue)); font-weight: 700; }
+    .msg { color: var(--text); font-family: var(--sans); font-size: .98rem; font-weight: 600; }
+
+    .commit-meta {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: .74rem;
+      color: var(--faint);
+    }
+    .commit-desc { margin: 8px 0 0; color: var(--muted); font-size: .93rem; max-width: 760px; }
+
+    .commit details { margin-top: 10px; }
+    .commit summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: .76rem;
+      color: var(--blue);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .commit summary::-webkit-details-marker { display: none; }
+    .commit summary::before { content: "▸"; transition: transform .15s; }
+    .commit details[open] summary::before { transform: rotate(90deg); }
+
+    .diff {
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      font-family: var(--mono);
+      font-size: .8rem;
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+    .diff li { color: #c9d4e0; }
+    .diff li::before { content: "+ "; color: var(--green); }
+
+    .commit .tags { margin-top: 10px; }
+    .commit .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .empty { padding: 30px 20px; color: var(--muted); font-family: var(--mono); font-size: .85rem; }
+
+    /* =========================================================
+       PROJETOS — cards estilo repositório
+       ========================================================= */
+    .repos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .repo {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .15s, transform .15s;
+    }
+    .repo:hover { border-color: var(--line-2); transform: translateY(-2px); }
+
+    .repo-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: .95rem;
+      margin-bottom: 10px;
+    }
+    .repo-head svg { flex: none; color: var(--muted); }
+    .repo-head .owner { color: var(--muted); }
+    .repo-head .name  { color: var(--blue); font-weight: 700; }
+    .repo-head .vis {
+      margin-left: auto;
+      font-size: .68rem;
+      color: var(--muted);
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+
+    .repo p { color: var(--muted); font-size: .94rem; margin: 0 0 16px; flex: 1; }
+
+    .repo-snippet {
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: #b7c3d1;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .repo-snippet .arrow { color: var(--green); }
+
+    .repo-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: .74rem;
+      color: var(--muted);
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .lang { display: inline-flex; align-items: center; gap: 6px; }
+    .lang i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .repo-actions { margin-left: auto; display: flex; gap: 8px; }
+
+    /* =========================================================
+       PROCESSO — pipeline de CI
+       ========================================================= */
+    .pipeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; }
+    .job {
+      padding: 18px 16px;
+      border-right: 1px solid var(--line);
+      position: relative;
+    }
+    .job:last-child { border-right: 0; }
+    .job .st {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .job .st::before {
+      content: "✓";
+      width: 16px; height: 16px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(126,231,135,.15);
+      font-size: .66rem;
+    }
+    .job strong { display: block; font-family: var(--mono); font-size: .9rem; margin-bottom: 4px; }
+    .job span { color: var(--muted); font-size: .84rem; }
+
+    /* =========================================================
+       MÍDIA
+       ========================================================= */
+    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .media-card { overflow: hidden; }
+    .media-preview {
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0 10px, transparent 10px 20px),
+        var(--bg-2);
+      border-bottom: 1px solid var(--line);
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: .8rem;
+    }
+    .media-preview img, .media-preview iframe, .media-preview video {
+      width: 100%; height: 100%; object-fit: cover; border: 0;
+    }
+    .caption { padding: 12px 14px 14px; }
+    .caption strong { display: block; font-size: .94rem; }
+    .caption span { color: var(--muted); font-size: .84rem; }
+
+    /* =========================================================
+       CONTATO
+       ========================================================= */
+    .contact-grid { display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: stretch; }
+
+    .term { padding: 20px 22px; font-family: var(--mono); font-size: .88rem; }
+    .term p { margin: 0 0 6px; }
+    .term .ps { color: var(--green); }
+    .term .out { color: var(--muted); margin-bottom: 16px; }
+    .term a.out-link { color: var(--blue); border-bottom: 1px dashed rgba(121,192,255,.4); }
+    .term a.out-link:hover { border-bottom-style: solid; }
+
+    .contact-cta { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 22px 22px; }
+
+    .qr {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .qr img {
+      width: 100%;
+      max-width: 200px;
+      aspect-ratio: 1;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .qr span { font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+
+    /* =========================================================
+       FOOTER — status bar
+       ========================================================= */
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--bg-2);
+      font-family: var(--mono);
+      font-size: .74rem;
+      color: var(--muted);
+    }
+    .foot {
+      width: min(var(--max), calc(100% - 40px));
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 0;
+    }
+    .foot b { color: var(--green); font-weight: 500; }
+
+    /* =========================================================
+       MODAL
+       ========================================================= */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5,7,11,.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal.open { display: grid; }
+    .modal .window { width: min(760px, 100%); max-height: 86vh; display: flex; flex-direction: column; }
+    .modal-close {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .9rem;
+      width: 28px; height: 28px;
+      border-radius: 6px;
+    }
+    .modal-close:hover { background: var(--panel-2); color: var(--text); }
+    .modal-body { padding: 24px 26px; overflow: auto; }
+    .modal-body h3 { margin: 0 0 12px; font-family: var(--mono); font-size: 1.3rem; }
+    .modal-body h3::before { content: "# "; color: var(--faint); }
+    .modal-body p { color: var(--muted); }
+    .modal-body ul { padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: .93rem; }
+    .modal-body li::before { content: "- "; color: var(--green); font-family: var(--mono); }
+
+    /* =========================================================
+       ANIMAÇÃO DE ENTRADA
+       ========================================================= */
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* =========================================================
+       RESPONSIVO
+       ========================================================= */
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .career { grid-template-columns: 1fr 1fr; }
+      .pipeline { grid-template-columns: repeat(3, 1fr); }
+      .job:nth-child(3) { border-right: 0; }
+      .job:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+      .media-grid { grid-template-columns: 1fr 1fr; }
+      .ext-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { height: auto; flex-direction: column; align-items: stretch; gap: 0; }
+      .brand { padding: 12px 0 6px; }
+      .tabs { margin-left: -20px; margin-right: -20px; padding: 0 10px; height: 42px; }
+      html { scroll-padding-top: 100px; }
+      .section { padding: 68px 0; }
+      .hero { padding-top: 56px; }
+      .repos, .career, .media-grid, .contact-grid { grid-template-columns: 1fr; }
+      .skill { grid-template-columns: 1fr; gap: 8px; }
+      .pipeline { grid-template-columns: 1fr 1fr; }
+      .job { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+      .job:nth-child(odd) { border-right: 1px solid var(--line) !important; }
+      .code { font-size: .76rem; }
+      .code .l::before { width: 34px; padding-right: 12px; }
+      .repo-actions { margin-left: 0; width: 100%; }
+      .statusbar span + span { margin-left: 8px; }
+      .statusbar .hide-sm { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="Jogo/corrida.css" />
+</head>
+
+<body>
+  <!-- ===================== NAV ===================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio"><span class="tilde">~</span><span class="path">/</span>alexandre-baroni</a>
+
+      <nav class="tabs" aria-label="Navegação principal">
+        <a class="tab" href="#inicio"><span class="ext ext-sh">◆</span>index.ts</a>
+        <a class="tab" href="#sobre"><span class="ext ext-md">M↓</span>sobre.md</a>
+        <a class="tab" href="#trajetoria"><span class="ext ext-log">≡</span>trajetoria.log</a>
+        <a class="tab" href="#extensao"><span class="ext ext-git">⎇</span>extensao.git</a>
+        <a class="tab" href="#projetos"><span class="ext ext-dir">▸</span>projetos/</a>
+        <a class="tab" href="#midia"><span class="ext ext-dir">▸</span>midia/</a>
+        <a class="tab" href="#contato"><span class="ext ext-sh">$</span>contato.sh</a>
+        <a class="tab" href="#jogo"><span class="ext ext-log">▶</span>jogo.js</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio" data-section>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="hello">&gt; Olá, mundo. Meu nome é</div>
+          <h1>Alexandre<br><span class="last">Baroni.</span></h1>
+
+          <div class="role-line" aria-live="polite">
+            <span class="kw">const</span> cargo = "<span id="roleText">Desenvolvedor Web</span>"<span class="caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-sub">
+            Construo produtos digitais que conectam desenvolvimento web, qualidade de software,
+            automação e inteligência artificial — do protótipo ao deploy.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projetos">ver projetos →</a>
+            <a class="btn" href="#extensao">git log --extensao</a>
+            <a class="btn" id="heroCvLink" href="#" target="_blank" rel="noopener">↓ currículo.pdf</a>
+          </div>
+
+          <div class="hero-meta">
+            <span><i class="pulse"></i>aberto a oportunidades</span>
+            <span>📍 Brasil</span>
+            <span>🎓 Sistemas para Internet</span>
+          </div>
+        </div>
+
+        <div class="window reveal" aria-label="Resumo profissional em formato de código">
+          <div class="window-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="file">alexandre.ts</span>
+            <span style="margin-left:auto">TypeScript</span>
+          </div>
+<pre class="code"><span class="l"><span class="c-c">// perfil profissional</span></span><span class="l"><span class="c-k">const</span> <span class="c-v">dev</span> <span class="c-p">=</span> {</span><span class="l">  nome: <span class="c-s">"Alexandre Baroni"</span>,</span><span class="l">  cargo: [<span class="c-s">"Web Dev"</span>, <span class="c-s">"QA"</span>, <span class="c-s">"IA"</span>],</span><span class="l">  curso: <span class="c-s">"Sistemas para Internet"</span>,</span><span class="l">  stack: {</span><span class="l">    front: [<span class="c-s">"React"</span>, <span class="c-s">"Next.js"</span>, <span class="c-s">"TS"</span>],</span><span class="l">    back:  [<span class="c-s">"NestJS"</span>, <span class="c-s">"Node"</span>, <span class="c-s">"Postgres"</span>],</span><span class="l">    qa:    [<span class="c-s">"Cypress"</span>, <span class="c-s">"Selenium"</span>, <span class="c-s">"BDD"</span>],</span><span class="l">    ia:    [<span class="c-s">"LLMs"</span>, <span class="c-s">"N8N"</span>, <span class="c-s">"RAG"</span>],</span><span class="l">  },</span><span class="l hl">  disponivel: <span class="c-n">true</span>,</span><span class="l">};</span><span class="l"> </span><span class="l"><span class="c-k">export default</span> <span class="c-v">dev</span>;</span></pre>
+          <div class="statusbar">
+            <div><span>⎇ main</span><span>✓ 0 erros</span></div>
+            <div><span class="hide-sm">UTF-8</span><span>Ln 12, Col 20</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section class="section" id="sobre" data-section>
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-label"><span class="num">01.</span> cat sobre.md</div>
+          <h2>Sobre mim</h2>
+          <p>As áreas em que atuo e as tecnologias que uso para construir, testar e colocar soluções em produção.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="panel readme reveal">
+            <h3>Desenvolvimento orientado a produto</h3>
+            <p>
+              Minha atuação conecta desenvolvimento web, qualidade de software, infraestrutura e automação.
+              Gosto de transformar problemas reais em fluxos digitais funcionais, priorizando
+              experiência do usuário, confiabilidade e evolução contínua.
+            </p>
+            <ul>
+              <li>Experiência em QA: testes manuais, automação e investigação de falhas.</li>
+              <li>Aplicações full stack com React, NestJS e PostgreSQL.</li>
+              <li>Agentes e automações com LLMs, N8N e Langflow.</li>
+              <li>Deploy com Docker, Linux e proxy reverso.</li>
+            </ul>
+
+            <div class="audio" id="apresentacao"></div>
+          </article>
+
+          <div class="skills reveal">
+            <div class="panel skill">
+              <span class="skill-name">frontend</span>
+              <div class="tags">
+                <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span>
+                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Tailwind</span>
+              </div>
+            </div>
+            <div class="panel skill">
+              <span class="skill-name">backend</span>
+              <div class="tags">
+                <span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">REST API</span>
+                <span class="tag">WebSockets</span><span class="tag">Prisma</span>
+              </div>
+            </div>
+            <div class="panel skill">
+              <span class="skill-name">qualidade</span>
+              <div class="tags">
+                <span class="tag">Cypress</span><span class="tag">Selenium</span><span class="tag">BDD</span>
+                <span class="tag">Testes funcionais</span>
+              </div>
+            </div>
+            <div class="panel skill">
+              <span class="skill-name">ia</span>
+              <div class="tags">
+                <span class="tag">LLMs</span><span class="tag">Langflow</span><span class="tag">N8N</span>
+                <span class="tag">RAG</span><span class="tag">Agentes</span>
+              </div>
+            </div>
+            <div class="panel skill">
+              <span class="skill-name">dados</span>
+              <div class="tags">
+                <span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Supabase</span><span class="tag">Neon</span>
+              </div>
+            </div>
+            <div class="panel skill">
+              <span class="skill-name">devops</span>
+              <div class="tags">
+                <span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Coolify</span>
+                <span class="tag">Traefik</span><span class="tag">Git</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TRAJETÓRIA ===================== -->
+    <section class="section" id="trajetoria" data-section>
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-label"><span class="num">02.</span> tail trajetoria.log</div>
+          <h2>Trajetória</h2>
+          <p>Formação e experiência profissional, da base técnica ao desenvolvimento.</p>
+        </div>
+
+        <div class="career">
+          <article class="panel career-item reveal">
+            <div class="step"><b>[formação]</b> 01</div>
+            <h3>Técnico em Manutenção e Suporte em Informática</h3>
+            <p>Hardware, software, redes, sistemas operacionais e suporte técnico.</p>
+          </article>
+          <article class="panel career-item reveal">
+            <div class="step"><b>[experiência]</b> 02</div>
+            <h3>Customer Success em tecnologia</h3>
+            <p>Atendimento a clientes, análise de problemas, plataformas digitais e experiência do usuário.</p>
+          </article>
+          <article class="panel career-item reveal">
+            <div class="step"><b>[qualidade]</b> 03</div>
+            <h3>Analista de QA</h3>
+            <p>Testes manuais e automatizados com Cypress, Selenium e BDD; investigação de falhas.</p>
+          </article>
+          <article class="panel career-item now reveal">
+            <div class="step"><b>[atual]</b> 04</div>
+            <h3>Tecnologia em Sistemas para Internet</h3>
+            <p>Desenvolvimento web, integração de sistemas, automações e inteligência artificial.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXTENSÃO ===================== -->
+    <section class="section" id="extensao" data-section>
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-label"><span class="num">03.</span> git log --extensao</div>
+          <h2>Histórico da atividade de extensão</h2>
+          <p>
+            Cada entrega da atividade de extensão registrada como um commit: o que foi feito,
+            quando, com quais tecnologias e onde ver o resultado.
+          </p>
+        </div>
+
+        <div class="ext-top reveal" id="extKpis"></div>
+
+        <div class="window gitlog reveal">
+          <div class="window-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="file">extensao — bash</span>
+            <div class="filters" id="extFilters" role="group" aria-label="Filtrar entregas por tipo"></div>
+          </div>
+          <div class="cmd"><span class="ps">$</span> git log --oneline --graph --decorate <span id="extCmdFilter"></span></div>
+          <ol class="commits" id="extCommits"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJETOS ===================== -->
+    <section class="section" id="projetos" data-section>
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-label"><span class="num">04.</span> ls projetos/</div>
+          <h2>Projetos selecionados</h2>
+          <p>Desenvolvimento, automação, integração de APIs, inteligência artificial e qualidade.</p>
+        </div>
+
+        <div class="repos" id="repoGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PROCESSO ===================== -->
+    <section class="section" data-section>
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-label"><span class="num">05.</span> cat .github/workflows/processo.yml</div>
+          <h2>Como eu trabalho</h2>
+          <p>Do problema inicial até a solução em produção, com ciclos de validação e melhoria contínua.</p>
+        </div>
+
+        <div class="panel pipeline reveal">
+          <div class="job"><span class="st">01 · ideia</span><strong>discover</strong><span>Problema e objetivo</span></div>
+          <div class="job"><span class="st">02 · design</span><strong>prototype</strong><span>Fluxo e arquitetura</span></div>
+          <div class="job"><span class="st">03 · código</span><strong>build</strong><span>Implementação</span></div>
+          <div class="job"><span class="st">04 · qa</span><strong>test</strong><span>Qualidade e validação</span></div>
+          <div class="job"><span class="st">05 · release</span><strong>deploy</strong><span>Publicação</span></div>
+          <div class="job"><span class="st">06 · ops</span><strong>monitor</strong><span>Evolução contínua</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MÍDIA ===================== -->
+    <section class="section" id="midia" data-section>
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-label"><span class="num">06.</span> open midia/</div>
+          <h2>Trabalhos de multimídia</h2>
+          <p>Produções em vídeo e áudio feitas na disciplina de Hipermídia e Multimídia, com players integrados à página.</p>
+        </div>
+
+        <!-- ---------- VÍDEO ---------- -->
+        <div class="sub-head reveal">vídeo · VideoRenatoDavinci/</div>
+        <div class="window reveal">
+          <div class="window-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="file">Video_renato2.mp4</span>
+            <span class="bar-meta">DaVinci Resolve · 720p · 24 fps</span>
+          </div>
+
+          <div class="vplayer" id="vplayer" tabindex="0" role="region" aria-label="Player de vídeo. Atalhos: espaço, setas, J, L, M e F.">
+            <video id="videoEl" preload="metadata" playsinline></video>
+
+            <button class="vbig" id="vBig" type="button" aria-label="Reproduzir vídeo">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>
+            </button>
+            <div class="vspin" aria-hidden="true"></div>
+            <div class="verror" id="vError" hidden>
+              <p>Não foi possível carregar o vídeo.<br><small>Confira se o arquivo está em VideoRenatoDavinci/Video_renato2.mp4</small></p>
+            </div>
+
+            <div class="vcontrols">
+              <div class="vbar" id="vBar" role="slider" tabindex="0" aria-label="Posição do vídeo"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
+                <div class="vbuf" id="vBuf"></div>
+                <div class="vfill" id="vFill"></div>
+                <span class="vtip" id="vTip">0:00</span>
+              </div>
+
+              <div class="vrow">
+                <button class="vbtn" id="vPlay" type="button" aria-label="Reproduzir ou pausar">
+                  <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>
+                  <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>
+                </button>
+                <button class="vbtn vtext" id="vBack" type="button" aria-label="Voltar 10 segundos">−10s</button>
+                <button class="vbtn vtext" id="vFwd" type="button" aria-label="Avançar 10 segundos">+10s</button>
+                <button class="vbtn" id="vMute" type="button" aria-label="Ativar ou desativar o som">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path class="i-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="i-x" d="m16 9 6 6m0-6-6 6"/></svg>
+                </button>
+                <input class="vvol" id="vVol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+                <span class="vtime"><span id="vCur">0:00</span> / <span id="vDur">--:--</span></span>
+                <span class="vspacer"></span>
+                <button class="vbtn vtext" id="vSpeed" type="button" aria-label="Velocidade de reprodução">1x</button>
+                <button class="vbtn" id="vPip" type="button" aria-label="Picture-in-picture">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="6" height="5" rx="1" fill="currentColor"/></svg>
+                </button>
+                <button class="vbtn" id="vFull" type="button" aria-label="Tela cheia">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-info">
+            <div>
+              <h3>Vídeo editado no DaVinci Resolve</h3>
+              <p>
+                Trabalho em grupo proposto na disciplina: gravações com fundo verde (chroma key) recompostas
+                sobre outros cenários, cortes, efeitos visuais e abertura com estética de fita VHS.
+              </p>
+              <div class="tags">
+                <span class="tag">DaVinci Resolve</span><span class="tag">Chroma key</span>
+                <span class="tag">Composição</span><span class="tag">Cortes</span>
+                <span class="tag">Efeitos</span><span class="tag">H.264 · 1080p</span>
+              </div>
+            </div>
+            <dl class="shortcuts" aria-label="Atalhos de teclado">
+              <div><dt><kbd>espaço</kbd></dt><dd>play / pausa</dd></div>
+              <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>± 5 s</dd></div>
+              <div><dt><kbd>J</kbd> <kbd>L</kbd></dt><dd>± 10 s</dd></div>
+              <div><dt><kbd>M</kbd></dt><dd>mudo</dd></div>
+              <div><dt><kbd>F</kbd></dt><dd>tela cheia</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- ---------- PROPAGANDA IF ---------- -->
+        <div class="sub-head reveal">vídeo · PropagandaIf/</div>
+        <div class="window reveal">
+          <div class="window-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="file">PropagandaIF.mp4</span>
+            <span class="bar-meta">Propaganda institucional · IF</span>
+          </div>
+          <video class="video-simples" src="PropagandaIf/PropagandaIF.mp4" controls preload="metadata" playsinline style="display:block;width:100%;max-height:78vh;background:#000"></video>
+        </div>
+
+        <!-- ---------- JINGLE ---------- -->
+        <div class="sub-head reveal">áudio · Jingle/</div>
+        <div class="jingle">
+          <article class="panel jingle-info reveal">
+            <h3>Propaganda em áudio — ZapAI</h3>
+            <p>
+              Peça de 45 segundos para um CRM com inteligência artificial, editada no Audacity
+              em 4 faixas: narração, música de fundo e dois efeitos sonoros.
+            </p>
+
+            <div class="audio" id="jinglePlayer"></div>
+
+            <div class="reqs comment">// requisitos atendidos</div>
+            <div class="tags">
+              <span class="tag">Cortes</span><span class="tag">Redução de ruído</span>
+              <span class="tag">Equalização</span><span class="tag">Compressor</span>
+              <span class="tag">Normalizar</span><span class="tag">Reverb</span>
+              <span class="tag">Tom −4 semitons</span><span class="tag">Música de fundo</span>
+              <span class="tag">Ducking −9 dB</span><span class="tag">Fade in/out</span>
+              <span class="tag">Efeitos sonoros</span>
+            </div>
+
+            <div class="jingle-links">
+              <a class="btn btn-sm" href="Jingle/Roteiro_e_Descricao_Propaganda_ZapAI.pdf" target="_blank" rel="noopener">roteiro_e_descricao.pdf ↗</a>
+            </div>
+          </article>
+
+          <div class="window reveal">
+            <div class="window-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="file">roteiro.txt</span>
+              <span class="bar-meta">clique numa fala para ouvir</span>
+            </div>
+            <ol class="roteiro" id="roteiro"></ol>
+          </div>
+        </div>
+
+        <!-- ---------- GALERIA (aparece quando houver itens em CONFIG.media) ---------- -->
+        <div id="galeriaWrap" hidden>
+          <div class="sub-head">galeria</div>
+          <div class="media-grid" id="mediaGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section class="section" id="contato" data-section>
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-label"><span class="num">07.</span> ./contato.sh</div>
+          <h2>Vamos construir algo relevante?</h2>
+          <p>Estou aberto a estágios, projetos e colaborações. A forma mais rápida de falar comigo é por e-mail ou LinkedIn.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="window reveal">
+            <div class="window-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="file">contato.sh</span>
+            </div>
+            <div class="term">
+              <p><span class="ps">$</span> echo $EMAIL</p>
+              <p class="out"><a class="out-link" id="emailText" href="#">—</a></p>
+              <p><span class="ps">$</span> open github</p>
+              <p class="out"><a class="out-link" id="githubText" href="#" target="_blank" rel="noopener">—</a></p>
+              <p><span class="ps">$</span> open linkedin</p>
+              <p class="out"><a class="out-link" id="linkedinText" href="#" target="_blank" rel="noopener">—</a></p>
+              <p><span class="ps">$</span> <span class="caret" aria-hidden="true"></span></p>
+            </div>
+            <div class="contact-cta">
+              <a class="btn btn-primary" id="emailLink" href="#">enviar e-mail</a>
+              <a class="btn" id="cvLink" href="#" target="_blank" rel="noopener">↓ currículo.pdf</a>
+            </div>
+          </div>
+
+          <div class="panel qr reveal">
+            <img id="qrImage" alt="QR Code para acessar este portfólio" />
+            <span>// acesse pelo celular</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== JOGO ===================== -->
+    <section class="section" id="jogo" data-section>
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-label"><span class="num">08.</span> npm run jogo</div>
+          <h2>Hora do intervalo: corrida 3D</h2>
+          <p>Desvie do trânsito trocando de faixa. A velocidade aumenta com o tempo. Feito com Three.js — código em <code>Jogo/corrida.js</code>.</p>
+        </div>
+
+        <div class="window reveal">
+          <div class="window-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="file">corrida.js</span>
+            <span style="margin-left:auto">three.js · WebGL</span>
+          </div>
+
+          <div class="game-stage" id="gameStage">
+            <div class="hud" aria-live="off">
+              <span>pontos<b id="hudPontos">0</b></span>
+              <span>km/h<b id="hudVel">0</b></span>
+              <span>recorde<b id="hudRecorde">0</b></span>
+            </div>
+
+            <div class="game-overlay" id="gameOverlay">
+              <p class="ov-title" id="ovTitle">corrida.js</p>
+              <p class="ov-text" id="ovText">
+                Use <kbd>←</kbd> <kbd>→</kbd> ou <kbd>A</kbd> <kbd>D</kbd> para trocar de faixa.
+                No celular, toque nos botões ou deslize o dedo.
+              </p>
+              <button class="btn btn-primary" type="button" id="btnStart" disabled>carregando three.js…</button>
+            </div>
+          </div>
+
+          <div class="game-controls">
+            <button class="btn pad" type="button" id="btnLeft" aria-label="Faixa da esquerda">◀</button>
+            <span class="comment">// ← → ou A D para trocar de faixa · espaço para iniciar</span>
+            <button class="btn pad" type="button" id="btnRight" aria-label="Faixa da direita">▶</button>
+          </div>
+        </div>
+
+        <details class="panel how reveal">
+          <summary>como o código funciona</summary>
+          <ol>
+            <li><b>Cena, câmera e renderizador:</b> a cena guarda os objetos 3D, a câmera define o ponto de vista e o renderizador desenha tudo no <code>&lt;canvas&gt;</code>.</li>
+            <li><b>Pista infinita:</b> o carro não sai do lugar. É o cenário que vem em direção à câmera e, quando passa dela, volta para o fundo.</li>
+            <li><b>Carros:</b> cada carro é um <code>Group</code> montado com caixas e cilindros. As geometrias são compartilhadas para economizar memória.</li>
+            <li><b>Faixas:</b> o jogador escolhe uma das 3 faixas e o carro desliza até ela por interpolação.</li>
+            <li><b>Loop:</b> a cada quadro o jogo mede o tempo (<code>delta</code>), move tudo, cria novos carros e verifica colisões.</li>
+            <li><b>Colisão:</b> se a distância entre o jogador e um carro é menor que o tamanho deles nos eixos X e Z, a corrida termina.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <span><b>●</b> © <span id="footerYear"></span> Alexandre Baroni</span>
+      <span>feito à mão com HTML, CSS e JavaScript · Hipermídia e Multimídia</span>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL ===================== -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="window">
+      <div class="window-bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="file" id="modalFile">README.md</span>
+        <button type="button" class="modal-close" id="closeModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3 id="modalTitle"></h3>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*
+      ============================================================
+      CONFIGURAÇÃO RÁPIDA — edite só esta parte
+      ============================================================
+
+      1) ÁUDIO (Google Drive): compartilhe como "Qualquer pessoa com o link"
+         e cole o link em audioGoogleDriveUrl.
+      2) CURRÍCULO PDF: link do Google Drive ou qualquer URL pública.
+      3) GALERIA: type "image" | "video-drive" | "video". Para Drive, cole o link normal em "src".
+      4) EXTENSÃO: adicione uma entrega no array EXTENSAO (veja o modelo logo abaixo dele).
+    */
+
+    const CONFIG = {
+      portfolioUrl: "https://SEU-SITE-AQUI.com",
+
+      // Vídeo da seção midia/ (arquivo dentro da pasta do projeto)
+      video: {
+        arquivo: "VideoRenatoDavinci/Video_renato2.mp4",
+        capa: "VideoRenatoDavinci/capa.jpg" // quadro da abertura, extraído com ffmpeg
+      },
+
+      cvPdfUrl: "COLE_AQUI_O_LINK_DO_CURRICULO_PDF",
+      githubUrl: "https://github.com/Baroni7777",
+      linkedinUrl: "https://www.linkedin.com/in/alexandre-baroni-0003872a9/",
+      email: "baronialexandre3@gmail.com",
+
+      roles: ["Desenvolvedor Web", "Analista de QA", "Automação & IA", "Full Stack em formação"],
+
+      media: [
+        { type: "image",       title: "Interface de projeto", subtitle: "Captura de tela do projeto.",   src: "" },
+        { type: "video-drive", title: "Demonstração 01",      subtitle: "Vídeo hospedado no Google Drive.", src: "" },
+        { type: "image",       title: "Dashboard / Sistema",  subtitle: "Segunda imagem do portfólio.",  src: "" },
+        { type: "video-drive", title: "Demonstração 02",      subtitle: "Fluxo do sistema ou automação.", src: "" },
+        { type: "image",       title: "Arquitetura",          subtitle: "Print, diagrama ou tela técnica.", src: "" },
+        { type: "video-drive", title: "Demonstração 03",      subtitle: "Outro vídeo curto do projeto.",  src: "" }
+      ]
+    };
+
+    /*
+      ============================================================
+      ÁUDIOS
+      ============================================================
+      - arquivo: caminho do MP3 dentro do projeto (é o que o player toca).
+        O Google Drive bloqueia tocar o MP3 dentro de outro site, por isso
+        o link "drive" é usado só no botão "abrir no Drive" e como plano B.
+      - onda: forma de onda pré-calculada (0 a 1), gerada com
+        ffmpeg -i arquivo.mp3 -ac 1 -ar 8000 -f s16le -  → energia de cada trecho.
+        Se apagar, a página calcula sozinha quando estiver num servidor.
+    */
+    const AUDIOS = {
+      apresentacao: {
+        nome: "apresentacao.mp3",
+        arquivo: "ApresentacaoEu/apresentacao.mp3",
+        drive: "https://drive.google.com/file/d/1yoWQZ1el1Ev030raB_m8AsqyRHM05ezT/view?usp=sharing",
+        onda: [0.86,0.85,0.64,0.75,0.68,0.53,0.83,0.72,0.80,0.74,0.63,0.73,0.75,0.30,0.88,0.75,0.71,0.70,0.67,0.77,0.69,0.75,0.60,0.10,0.95,0.78,0.83,0.70,0.77,0.65,0.75,0.64,0.69,0.70,0.72,0.60,0.86,0.78,0.64,0.41,0.76,1.00,0.75,0.75,0.63,0.52,0.82,0.46,0.60,0.65,0.65,0.74,0.60,0.59,0.57,0.81,0.51,0.58,0.75,0.74,0.65,0.78,0.67,0.56]
+      },
+      jingle: {
+        nome: "propaganda_crm_FINAL.mp3",
+        arquivo: "Jingle/propaganda_crm_FINAL.mp3",
+        onda: [0.24,0.33,0.75,0.78,0.55,0.82,0.80,0.82,0.76,0.80,0.80,0.73,0.71,0.67,0.72,0.82,0.95,0.92,0.79,0.85,0.61,0.90,0.84,0.84,0.68,0.69,0.72,0.80,0.86,0.94,0.78,0.93,0.89,0.96,0.94,0.92,0.91,0.93,0.83,0.98,1.00,0.87,0.94,0.86,0.95,0.81,0.96,0.97,0.86,0.95,1.00,0.84,0.91,0.78,0.58,0.74,0.48,0.68,0.53,0.82,0.60,0.12,0.08,0.05]
+      }
+    };
+
+    // Roteiro do jingle (tempos tirados do PDF Roteiro_e_Descricao_Propaganda_ZapAI)
+    const ROTEIRO_JINGLE = [
+      { inicio: 1.4,  fim: 5.3,  bloco: "gancho",       fala: "Ei! Ei! Você aí? Eu? Sim, você!" },
+      { inicio: 6.9,  fim: 14.1, bloco: "problema",     fala: "Cansado de perder venda organizando seus clientes e vendas? Conheça ZapAI, seu CRM de Inteligência Artificial." },
+      { inicio: 14.8, fim: 21.2, bloco: "funções",      fala: "Com ZapAI, você organiza seus clientes, acompanha suas vendas e gerencia suas tarefas em um só lugar." },
+      { inicio: 21.8, fim: 29.4, bloco: "ia",           fala: "A inteligência artificial ajuda você a analisar informações, encontrar oportunidades e automatizar as suas tarefas do dia a dia." },
+      { inicio: 29.7, fim: 34.2, bloco: "voz modificada", fala: "Mais organização, mais produtividade, mais controle sobre suas vendas.", nota: "tom −4 semitons + reverb" },
+      { inicio: 35.6, fim: 41.8, bloco: "encerramento", fala: "ZapAI, seu CRM inteligente, simples e eficiente. Conheça ZapAI." }
+    ];
+
+    /*
+      ============================================================
+      HISTÓRICO DA ATIVIDADE DE EXTENSÃO
+      ============================================================
+      Cada objeto vira um "commit" na seção extensao.git.
+      A lista é ordenada automaticamente pela data (mais recente no topo).
+
+      Modelo:
+      {
+        data: "2026-09-15",                 // AAAA-MM-DD
+        tipo: "feat",                       // feat | design | media | docs | fix
+        escopo: "portfolio",                // assunto curto (aparece entre parênteses)
+        titulo: "O que foi entregue",
+        descricao: "Uma ou duas frases explicando o trabalho e o objetivo.",
+        entregas: ["Item entregue 1", "Item entregue 2"],
+        tags: ["HTML", "CSS"],
+        links: [{ label: "ver entrega", url: "https://..." }]
+      }
+    */
+    const EXTENSAO = [
+      {
+        data: "2026-11-26",
+        tipo: "feat",
+        escopo: "jogo",
+        titulo: "Mini jogo de corrida 3D com Three.js",
+        descricao: "Jogo de corrida no fim do portfólio: o jogador troca de faixa para desviar do trânsito enquanto a velocidade aumenta.",
+        entregas: [
+          "Cena 3D com câmera, luzes e neblina",
+          "Pista infinita com objetos reciclados",
+          "Controles por teclado, botões e toque",
+          "Detecção de colisão, pontuação e recorde salvo no navegador"
+        ],
+        tags: ["Three.js", "WebGL", "JavaScript"],
+        links: [{ label: "jogar", url: "#jogo" }]
+      },
+      {
+        data: "2026-11-26",
+        tipo: "design",
+        escopo: "portfolio",
+        titulo: "Redesign do portfólio com identidade de desenvolvedor",
+        descricao: "Nova versão do currículo multimídia com visual de editor de código, navegação em abas e o histórico das entregas da extensão.",
+        entregas: [
+          "Tema escuro com tipografia monoespaçada e destaque de sintaxe",
+          "Navegação por abas com indicação da seção ativa",
+          "Seção extensao.git com filtros por tipo de entrega",
+          "Projetos apresentados como repositórios"
+        ],
+        tags: ["HTML", "CSS", "JavaScript", "UI"],
+        links: []
+      },
+      {
+        data: "2026-10-23",
+        tipo: "media",
+        escopo: "video",
+        titulo: "Vídeo editado no DaVinci Resolve",
+        descricao: "Vídeo em grupo com gravações em fundo verde recompostas sobre outros cenários, cortes, efeitos e abertura com estética VHS.",
+        entregas: [
+          "Gravação das cenas, incluindo tomadas com fundo verde",
+          "Chroma key e composição sobre novos cenários",
+          "Cortes, efeitos e abertura em estilo VHS",
+          "Exportação em H.264 1080p e player de vídeo próprio no portfólio"
+        ],
+        tags: ["DaVinci Resolve", "Chroma key", "Edição de vídeo"],
+        links: [{ label: "assistir", url: "#midia" }]
+      },
+      {
+        data: "2026-09-19",
+        tipo: "media",
+        escopo: "jingle",
+        titulo: "Propaganda em áudio do ZapAI",
+        descricao: "Jingle de 45 segundos para um CRM com inteligência artificial, editado no Audacity em 4 faixas: narração, música e dois efeitos sonoros.",
+        entregas: [
+          "Roteiro com público-alvo, objetivo e 6 blocos de fala",
+          "Redução de ruído, 6 cortes e 4 filtros (EQ, compressor, normalizar, reverb)",
+          "Voz com tom alterado em −4 semitons no bloco 5",
+          "Música de fundo com ducking, fades e efeitos sonoros"
+        ],
+        tags: ["Audacity", "Áudio", "Roteiro"],
+        links: [
+          { label: "ouvir", url: "#midia" },
+          { label: "roteiro.pdf", url: "Jingle/Roteiro_e_Descricao_Propaganda_ZapAI.pdf" }
+        ]
+      },
+      {
+        data: "2026-08-28",
+        tipo: "media",
+        escopo: "audio",
+        titulo: "Apresentação pessoal em áudio",
+        descricao: "Gravação de uma apresentação pessoal em áudio, exibida no currículo com um player próprio.",
+        entregas: [
+          "Roteiro e gravação da apresentação",
+          "Player com forma de onda, velocidade e controles próprios"
+        ],
+        tags: ["Áudio", "MP3"],
+        links: [{ label: "ouvir", url: "#apresentacao" }]
+      },
+      {
+        data: "2026-08-28",
+        tipo: "feat",
+        escopo: "curriculo",
+        titulo: "Primeira versão do currículo multimídia",
+        descricao: "Currículo em formato hipermídia reunindo texto, navegação, áudio, vídeo, imagens e hyperlinks em uma única interface.",
+        entregas: [
+          "Estrutura de página única com seções navegáveis",
+          "Galeria configurável de imagens e vídeos",
+          "Modal com detalhes dos projetos",
+          "QR Code para acesso pelo celular"
+        ],
+        tags: ["HTML", "CSS", "JavaScript", "Hipermídia"],
+        links: [{ label: "v1 (backup)", url: "curriculo_multimidia_v1_backup.html" }]
+      }
+    ];
+
+    const TIPOS = {
+      feat:   { label: "feat",   cor: "var(--green)"  },
+      design: { label: "design", cor: "var(--purple)" },
+      media:  { label: "media",  cor: "var(--orange)" },
+      docs:   { label: "docs",   cor: "var(--blue)"   },
+      fix:    { label: "fix",    cor: "var(--pink)"   }
+    };
+
+    /* ============================================================
+       PROJETOS
+       ============================================================ */
+    const LANG_COLORS = {
+      TypeScript: "#3178c6", JavaScript: "#f1e05a", Python: "#3572A5", Shell: "#89e051", Dockerfile: "#384d54"
+    };
+
+    const PROJECTS = [
+      {
+        id: "autobot",
+        name: "autobot",
+        description: "Plataforma que gera e executa testes automatizados com IA, Cypress e automações, registrando evidências de cada execução.",
+        flow: ["requisito", "LLM", "cenários", "cypress run", "evidências"],
+        lang: "JavaScript",
+        tags: ["Node.js", "Cypress", "N8N", "Supabase", "Docker"],
+        link: "#",
+        details: `
+          <p>Une inteligência artificial e automação de testes: requisitos e instruções viram cenários executáveis, a execução é acompanhada e as evidências são geradas automaticamente.</p>
+          <ul>
+            <li>Backend em Node.js</li>
+            <li>Execução de testes com Cypress</li>
+            <li>Automações com N8N</li>
+            <li>Persistência com Supabase/PostgreSQL</li>
+            <li>Ambiente containerizado com Docker</li>
+          </ul>`
+      },
+      {
+        id: "viazap",
+        name: "viazap-crm",
+        description: "CRM multiusuário para gestão de leads, atendimento e funil comercial integrado ao WhatsApp, com atualização em tempo real.",
+        flow: ["whatsapp", "webhook", "nestjs", "websocket", "dashboard"],
+        lang: "TypeScript",
+        tags: ["React", "NestJS", "PostgreSQL", "WebSockets"],
+        link: "#",
+        details: `
+          <p>CRM voltado à gestão de leads e atendimentos originados no WhatsApp, com estrutura multiusuário e acompanhamento em tempo real.</p>
+          <ul>
+            <li>Frontend com React/Next.js</li>
+            <li>Backend com NestJS e Prisma</li>
+            <li>Banco PostgreSQL</li>
+            <li>Atualizações em tempo real por WebSockets</li>
+            <li>Integrações com APIs do ecossistema WhatsApp</li>
+          </ul>`
+      },
+      {
+        id: "media",
+        name: "ai-media-pipeline",
+        description: "Fluxos de download, transcrição, processamento com FFmpeg e análise de conteúdo em vídeo usando modelos de IA.",
+        flow: ["vídeo", "ffmpeg", "whisper", "LLM", "relatório"],
+        lang: "Python",
+        tags: ["FFmpeg", "Whisper", "Langflow", "LLMs"],
+        link: "#",
+        details: `
+          <p>Ferramentas para processamento automatizado de mídia, conectando download, extração de áudio, transcrição, análise de conteúdo e geração de resultados.</p>
+          <ul>
+            <li>FFmpeg para processamento de mídia</li>
+            <li>Whisper para transcrição</li>
+            <li>Langflow para composição de fluxos</li>
+            <li>LLMs para análise semântica</li>
+            <li>Python para integração e processamento</li>
+          </ul>`
+      },
+      {
+        id: "infra",
+        name: "infra-lab",
+        description: "Ambientes com containers, proxy reverso, bancos de dados e deploy automatizado para aplicações web.",
+        flow: ["git push", "coolify", "docker", "traefik", "https"],
+        lang: "Dockerfile",
+        tags: ["Docker", "Linux", "Coolify", "Traefik"],
+        link: "#",
+        details: `
+          <p>Ambientes de laboratório e produção com containers, proxies reversos, bancos de dados e serviços Linux.</p>
+          <ul>
+            <li>Docker e Docker Compose</li>
+            <li>Administração de servidor Linux</li>
+            <li>Coolify para deploy de aplicações</li>
+            <li>Traefik para roteamento e proxy reverso</li>
+            <li>PostgreSQL e Redis</li>
+          </ul>`
+      }
+    ];
+
+    /* ============================================================
+       UTILITÁRIOS
+       ============================================================ */
+    const $ = sel => document.querySelector(sel);
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function getGoogleDriveFileId(url) {
+      if (!url || typeof url !== "string") return null;
+      const patterns = [/\/file\/d\/([a-zA-Z0-9_-]+)/, /[?&]id=([a-zA-Z0-9_-]+)/, /\/d\/([a-zA-Z0-9_-]+)/];
+      for (const p of patterns) {
+        const m = url.match(p);
+        if (m && m[1]) return m[1];
+      }
+      return null;
+    }
+
+    function drivePreviewUrl(url) {
+      const id = getGoogleDriveFileId(url);
+      return id ? `https://drive.google.com/file/d/${id}/preview` : "";
+    }
+
+    function isPlaceholder(url) {
+      return !url || url === "#" || url.includes("COLE_AQUI") || url.includes("SEU-") || url.includes("exemplo.com");
+    }
+
+    function publicLink(url) { return isPlaceholder(url) ? "#" : url; }
+
+    // hash curto e estável a partir do texto (só para o visual de commit)
+    function shortHash(text) {
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(16).padStart(8, "0").slice(0, 7);
+    }
+
+    const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    function formatDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return `${String(d).padStart(2, "0")} ${MESES[m - 1]} ${y}`;
+    }
+
+    /* ============================================================
+       SETUP
+       ============================================================ */
+    /* ------------------------------------------------------------
+       PLAYER DE ÁUDIO (componente reutilizável)
+       montarPlayerAudio(elemento, config, aoAtualizar) desenha dentro
+       do elemento: play/pause, forma de onda clicável, tempo,
+       velocidade e mudo. Usado na apresentação e no jingle.
+       ------------------------------------------------------------ */
+    const ICONE_PLAY  = `<svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>`;
+    const ICONE_PAUSE = `<svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>`;
+
+    const fmtTempo = s => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "--:--");
+
+    function montarPlayerAudio(raiz, cfg, aoAtualizar) {
+      const BARRAS = 64;
+      const driveId = getGoogleDriveFileId(cfg.drive);
+      const src = cfg.arquivo || (driveId ? `https://drive.usercontent.google.com/download?id=${driveId}&export=download` : "");
+
+      raiz.innerHTML = `
+        <div class="audio-head">
+          <span class="dot" data-r="dot"></span> ${esc(cfg.nome)}
+          <small data-r="meta">carregando…</small>
+        </div>
+        <div class="player" data-r="player">
+          <button class="play" type="button" data-r="play" aria-label="Reproduzir ${esc(cfg.nome)}" disabled>${ICONE_PLAY}${ICONE_PAUSE}</button>
+          <div class="wave-wrap">
+            <div class="wave loading" data-r="wave" role="slider" tabindex="0" aria-label="Posição do áudio"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">${
+              Array.from({ length: BARRAS }, (_, i) =>
+                `<i style="--h:${(0.25 + 0.2 * Math.abs(Math.sin(i * 0.7))).toFixed(2)};--d:${i}"></i>`).join("")
+            }</div>
+            <div class="audio-time"><span data-r="cur">0:00</span><span data-r="dur">--:--</span></div>
+          </div>
+        </div>
+        <div class="audio-tools" data-r="tools">
+          <button class="chip" type="button" data-r="back" aria-label="Voltar 10 segundos">↺ 10s</button>
+          <button class="chip" type="button" data-r="speed" aria-label="Velocidade de reprodução">1x</button>
+          <button class="chip" type="button" data-r="mute" aria-pressed="false">som: on</button>
+          ${driveId ? `<a class="chip push" href="${esc(cfg.drive)}" target="_blank" rel="noopener">abrir no Drive ↗</a>` : ""}
+          ${cfg.arquivo ? `<a class="chip push" href="${esc(cfg.arquivo)}" download>baixar ↓</a>` : ""}
+        </div>
+        <audio preload="none" data-r="audio"></audio>
+        <iframe class="drive-player" title="${esc(cfg.nome)}" data-r="iframe" hidden></iframe>
+        <div class="audio-help" data-r="help">Não foi possível carregar o áudio (${esc(cfg.arquivo || cfg.nome)}).</div>`;
+
+      const r = nome => raiz.querySelector(`[data-r="${nome}"]`);
+      const audio = r("audio"), btn = r("play"), wave = r("wave");
+      const cur = r("cur"), dur = r("dur"), meta = r("meta"), dot = r("dot");
+      const bars = [...wave.children];
+
+      // alturas das barras, realçando a diferença entre trechos altos e baixos
+      function aplicarOnda(picos) {
+        const min = Math.min(...picos), max = Math.max(...picos);
+        const faixa = max - min || 1;
+        bars.forEach((bar, i) => {
+          const v = (picos[Math.floor(i * picos.length / BARRAS)] - min) / faixa;
+          bar.style.setProperty("--h", (0.15 + 0.85 * v).toFixed(3));
+        });
+      }
+
+      function desenharOnda(buffer) {
+        const dados = buffer.getChannelData(0);
+        const bloco = Math.floor(dados.length / BARRAS);
+        const picos = [];
+        for (let b = 0; b < BARRAS; b++) {
+          let soma = 0;
+          for (let j = b * bloco; j < (b + 1) * bloco; j += 32) soma += dados[j] * dados[j];
+          picos.push(Math.sqrt(soma / (bloco / 32))); // energia média (RMS) do trecho
+        }
+        aplicarOnda(picos);
+      }
+
+      function pronto() {
+        wave.classList.remove("loading");
+        btn.disabled = false;
+      }
+
+      function falhou() {
+        wave.classList.remove("loading");
+        const preview = drivePreviewUrl(cfg.drive);
+        r("player").hidden = true;
+        r("tools").querySelectorAll("button").forEach(b => (b.hidden = true));
+        if (preview) {
+          r("iframe").src = preview;
+          r("iframe").hidden = false;
+          meta.textContent = "player do Google Drive";
+        } else {
+          r("help").style.display = "block";
+          meta.textContent = "indisponível";
+        }
+      }
+
+      if (!src) { falhou(); return null; }
+
+      // carrega só quando o player chega perto da tela
+      let carregado = false;
+      function carregar() {
+        if (carregado) return;
+        carregado = true;
+
+        // forma de onda já calculada: só aponta o <audio> para o arquivo
+        if (cfg.onda?.length) {
+          aplicarOnda(cfg.onda);
+          audio.preload = "metadata";
+          audio.src = src;
+          audio.load();
+          pronto();
+          return;
+        }
+
+        // sem onda pronta: baixa o arquivo e calcula a onda no navegador
+        fetch(src)
+          .then(res => { if (!res.ok) throw new Error(res.status); return res.arrayBuffer(); })
+          .then(buf => {
+            audio.src = URL.createObjectURL(new Blob([buf], { type: "audio/mpeg" }));
+            audio.load();
+            pronto();
+            return new OfflineAudioContext(1, 1, 44100).decodeAudioData(buf);
+          })
+          .then(desenharOnda)
+          .catch(() => {
+            // fetch bloqueado (ex.: arquivo aberto direto do computador): toca direto pelo <audio>
+            if (!audio.src) { audio.preload = "metadata"; audio.src = src; audio.load(); pronto(); }
+            wave.classList.remove("loading");
+          });
+      }
+
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { carregar(); obs.disconnect(); } }, { rootMargin: "400px" });
+        obs.observe(raiz);
+      } else carregar();
+
+      audio.addEventListener("error", falhou);
+      audio.addEventListener("loadedmetadata", () => {
+        dur.textContent = fmtTempo(audio.duration);
+        meta.textContent = `mp3 · ${fmtTempo(audio.duration)}`;
+      });
+
+      // progresso
+      let raf = null;
+      function pintar() {
+        const prop = audio.duration ? audio.currentTime / audio.duration : 0;
+        const ate = Math.round(prop * BARRAS);
+        bars.forEach((bar, i) => bar.classList.toggle("on", i < ate));
+        cur.textContent = fmtTempo(audio.currentTime);
+        wave.setAttribute("aria-valuenow", Math.round(prop * 100));
+        wave.setAttribute("aria-valuetext", fmtTempo(audio.currentTime));
+        if (aoAtualizar) aoAtualizar(audio.currentTime, !audio.paused);
+      }
+      function loop() { pintar(); raf = requestAnimationFrame(loop); }
+
+      audio.addEventListener("play", () => {
+        btn.classList.add("playing"); btn.setAttribute("aria-label", `Pausar ${cfg.nome}`);
+        dot.classList.add("live"); cancelAnimationFrame(raf); loop();
+      });
+      audio.addEventListener("pause", () => {
+        btn.classList.remove("playing"); btn.setAttribute("aria-label", `Reproduzir ${cfg.nome}`);
+        dot.classList.remove("live"); cancelAnimationFrame(raf); pintar();
+      });
+      audio.addEventListener("timeupdate", pintar); // reserva caso a animação esteja pausada
+      audio.addEventListener("ended", () => { audio.currentTime = 0; pintar(); });
+
+      btn.addEventListener("click", () => (audio.paused ? audio.play() : audio.pause()));
+
+      // clicar/arrastar na onda para avançar ou voltar
+      function irPara(clientX) {
+        if (!audio.duration) return;
+        const rect = wave.getBoundingClientRect();
+        const prop = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        audio.currentTime = prop * audio.duration;
+        pintar();
+      }
+      wave.addEventListener("pointerdown", e => { wave.setPointerCapture(e.pointerId); irPara(e.clientX); });
+      wave.addEventListener("pointermove", e => { if (wave.hasPointerCapture(e.pointerId)) irPara(e.clientX); });
+
+      // teclado: setas ±5s, Home/End, espaço toca/pausa
+      wave.addEventListener("keydown", e => {
+        if (!audio.duration) return;
+        const passos = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 };
+        if (e.key in passos) audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + passos[e.key]));
+        else if (e.key === "Home") audio.currentTime = 0;
+        else if (e.key === "End") audio.currentTime = audio.duration;
+        else if (e.key === " ") audio.paused ? audio.play() : audio.pause();
+        else return;
+        e.preventDefault();
+        pintar();
+      });
+
+      r("back").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 10); pintar(); });
+
+      const velocidades = [1, 1.25, 1.5, 2];
+      r("speed").addEventListener("click", e => {
+        const prox = velocidades[(velocidades.indexOf(audio.playbackRate) + 1) % velocidades.length];
+        audio.playbackRate = prox;
+        e.currentTarget.textContent = `${prox}x`;
+      });
+
+      r("mute").addEventListener("click", e => {
+        audio.muted = !audio.muted;
+        e.currentTarget.textContent = audio.muted ? "som: off" : "som: on";
+        e.currentTarget.setAttribute("aria-pressed", audio.muted);
+      });
+
+      // controle usado por quem montou o player (ex.: roteiro do jingle)
+      return {
+        audio,
+        tocarEm(segundos) {
+          carregar();
+          const ir = () => { audio.currentTime = segundos; audio.play(); pintar(); };
+          audio.readyState >= 1 ? ir() : audio.addEventListener("loadedmetadata", ir, { once: true });
+        }
+      };
+    }
+
+    function setupAudios() {
+      montarPlayerAudio($("#apresentacao"), AUDIOS.apresentacao);
+    }
+
+    /* ------------------------------------------------------------
+       JINGLE + ROTEIRO SINCRONIZADO
+       Cada fala do roteiro acende enquanto está tocando; clicar
+       numa fala leva o áudio para aquele ponto.
+       ------------------------------------------------------------ */
+    function setupJingle() {
+      const lista = $("#roteiro");
+      const fmtSeg = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
+
+      lista.innerHTML = ROTEIRO_JINGLE.map((b, i) => `
+        <li data-i="${i}">
+          <button type="button" aria-label="Ouvir a fala ${i + 1}: ${esc(b.bloco)}">
+            <span class="t">${fmtSeg(b.inicio)}</span>
+            <span>
+              <span class="b">${String(i + 1).padStart(2, "0")} · ${esc(b.bloco)}</span>
+              ${esc(b.fala)}
+              ${b.nota ? `<span class="nota">// ${esc(b.nota)}</span>` : ""}
+            </span>
+          </button>
+        </li>`).join("");
+
+      const itens = [...lista.children];
+      const player = montarPlayerAudio($("#jinglePlayer"), AUDIOS.jingle, (t, tocando) => {
+        itens.forEach((li, i) => {
+          const b = ROTEIRO_JINGLE[i];
+          const proxima = ROTEIRO_JINGLE[i + 1]?.inicio ?? Infinity;
+          const termina = Math.min(b.fim + 0.4, proxima); // pequena folga, sem invadir a próxima fala
+          li.classList.toggle("ativo", (tocando || t > 0) && t >= b.inicio && t < termina);
+          li.classList.toggle("passado", t >= termina);
+        });
+      });
+
+      lista.addEventListener("click", e => {
+        const li = e.target.closest("li");
+        if (li && player) player.tocarEm(ROTEIRO_JINGLE[li.dataset.i].inicio);
+      });
+    }
+
+    /* ------------------------------------------------------------
+       PLAYER DE VÍDEO
+       <video> nativo com controles próprios: barra de progresso com
+       buffer e prévia de tempo, volume, velocidade, picture-in-picture,
+       tela cheia e atalhos de teclado. Os controles somem sozinhos
+       enquanto o vídeo toca e o mouse está parado.
+       ------------------------------------------------------------ */
+    function setupVideo() {
+      const cfg   = CONFIG.video;
+      const box   = $("#vplayer");
+      const video = $("#videoEl");
+      const bar   = $("#vBar");
+      const fill  = $("#vFill");
+      const buf   = $("#vBuf");
+      const tip   = $("#vTip");
+      const cur   = $("#vCur");
+      const dur   = $("#vDur");
+      const vol   = $("#vVol");
+
+      video.poster = cfg.capa;
+      video.src = cfg.arquivo;
+
+      const alternar = () => (video.paused ? video.play() : video.pause());
+      const pular = s => { video.currentTime = Math.min(video.duration || 0, Math.max(0, video.currentTime + s)); atualizar(); };
+
+      $("#vBig").addEventListener("click", alternar);
+      $("#vPlay").addEventListener("click", alternar);
+      video.addEventListener("click", alternar);
+      video.addEventListener("dblclick", telaCheia);
+      $("#vBack").addEventListener("click", () => pular(-10));
+      $("#vFwd").addEventListener("click", () => pular(10));
+
+      // estado visual
+      video.addEventListener("play",    () => { box.classList.add("playing", "started"); acordar(); });
+      video.addEventListener("pause",   () => { box.classList.remove("playing", "idle"); });
+      video.addEventListener("waiting", () => box.classList.add("buffering"));
+      video.addEventListener("playing", () => box.classList.remove("buffering"));
+      video.addEventListener("canplay", () => box.classList.remove("buffering"));
+      video.addEventListener("error",   () => { $("#vError").hidden = false; });
+      video.addEventListener("loadedmetadata", () => { dur.textContent = fmtTempo(video.duration); });
+      video.addEventListener("timeupdate", atualizar);
+      video.addEventListener("progress", carregadoAte);
+      video.addEventListener("ended", () => { box.classList.remove("started"); });
+
+      function atualizar() {
+        const prop = video.duration ? video.currentTime / video.duration : 0;
+        fill.style.width = `${prop * 100}%`;
+        cur.textContent = fmtTempo(video.currentTime);
+        bar.setAttribute("aria-valuenow", Math.round(prop * 100));
+        bar.setAttribute("aria-valuetext", fmtTempo(video.currentTime));
+      }
+
+      function carregadoAte() {
+        if (!video.duration || !video.buffered.length) return;
+        buf.style.width = `${(video.buffered.end(video.buffered.length - 1) / video.duration) * 100}%`;
+      }
+
+      // barra de progresso: clicar/arrastar e prévia do tempo
+      const proporcao = x => { const r = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); };
+      bar.addEventListener("pointerdown", e => {
+        bar.setPointerCapture(e.pointerId);
+        if (video.duration) { video.currentTime = proporcao(e.clientX) * video.duration; atualizar(); }
+      });
+      bar.addEventListener("pointermove", e => {
+        const p = proporcao(e.clientX);
+        tip.style.left = `${p * 100}%`;
+        tip.textContent = fmtTempo(p * (video.duration || 0));
+        if (bar.hasPointerCapture(e.pointerId) && video.duration) { video.currentTime = p * video.duration; atualizar(); }
+      });
+
+      // volume
+      function sincronizarVolume() {
+        box.classList.toggle("muted", video.muted || video.volume === 0);
+        vol.value = video.muted ? 0 : video.volume;
+      }
+      vol.addEventListener("input", () => { video.volume = Number(vol.value); video.muted = video.volume === 0; });
+      $("#vMute").addEventListener("click", () => {
+        if (video.muted || video.volume === 0) { video.muted = false; if (video.volume === 0) video.volume = 0.6; }
+        else video.muted = true;
+      });
+      video.addEventListener("volumechange", sincronizarVolume);
+
+      // velocidade
+      const velocidades = [1, 1.25, 1.5, 2, 0.75];
+      $("#vSpeed").addEventListener("click", e => {
+        video.playbackRate = velocidades[(velocidades.indexOf(video.playbackRate) + 1) % velocidades.length];
+        e.currentTarget.textContent = `${video.playbackRate}x`;
+      });
+
+      // picture-in-picture
+      const pip = $("#vPip");
+      if (!document.pictureInPictureEnabled) pip.hidden = true;
+      pip.addEventListener("click", () => {
+        if (document.pictureInPictureElement) document.exitPictureInPicture();
+        else video.requestPictureInPicture().catch(() => {});
+      });
+
+      // tela cheia
+      function telaCheia() {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (box.requestFullscreen) box.requestFullscreen();
+        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); // iPhone
+      }
+      $("#vFull").addEventListener("click", telaCheia);
+      document.addEventListener("fullscreenchange", () => box.classList.toggle("full", document.fullscreenElement === box));
+
+      // esconder controles quando o mouse fica parado
+      let timer = null;
+      function acordar() {
+        box.classList.remove("idle");
+        clearTimeout(timer);
+        if (!video.paused) timer = setTimeout(() => box.classList.add("idle"), 2500);
+      }
+      box.addEventListener("pointermove", acordar);
+      box.addEventListener("pointerleave", () => { if (!video.paused) box.classList.add("idle"); });
+
+      // atalhos de teclado (com o player em foco)
+      box.addEventListener("keydown", e => {
+        if (e.target.matches("input")) return;
+        const k = e.key.toLowerCase();
+        if (k === " " && e.target.matches("button")) return; // o próprio botão trata
+        if (k === " " || k === "k") alternar();
+        else if (k === "arrowleft") pular(-5);
+        else if (k === "arrowright") pular(5);
+        else if (k === "j") pular(-10);
+        else if (k === "l") pular(10);
+        else if (k === "arrowup") { video.muted = false; video.volume = Math.min(1, video.volume + 0.1); }
+        else if (k === "arrowdown") video.volume = Math.max(0, video.volume - 0.1);
+        else if (k === "m") $("#vMute").click();
+        else if (k === "f") telaCheia();
+        else return;
+        e.preventDefault();
+        acordar();
+      });
+    }
+
+    // tocar um áudio/vídeo pausa os outros da página
+    document.addEventListener("play", e => {
+      document.querySelectorAll("audio, video").forEach(m => { if (m !== e.target) m.pause(); });
+    }, true);
+
+    function setupLinks() {
+      const cv = publicLink(CONFIG.cvPdfUrl);
+      $("#cvLink").href = cv;
+      $("#heroCvLink").href = cv;
+
+      const gh = publicLink(CONFIG.githubUrl);
+      const li = publicLink(CONFIG.linkedinUrl);
+      const mail = isPlaceholder(CONFIG.email) ? "" : CONFIG.email;
+
+      $("#githubText").href = gh;
+      $("#githubText").textContent = gh === "#" ? "github.com/SEU-USUARIO" : gh.replace(/^https?:\/\/(www\.)?/, "");
+      $("#linkedinText").href = li;
+      $("#linkedinText").textContent = li === "#" ? "linkedin.com/in/SEU-USUARIO" : li.replace(/^https?:\/\/(www\.)?/, "");
+      $("#emailText").href = mail ? `mailto:${mail}` : "#";
+      $("#emailText").textContent = mail || "seuemail@exemplo.com";
+      $("#emailLink").href = mail ? `mailto:${mail}` : "#";
+    }
+
+    function setupRoles() {
+      const el = $("#roleText");
+      const roles = CONFIG.roles;
+      if (!roles.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      let r = 0, i = roles[0].length, deleting = true;
+      const tick = () => {
+        const word = roles[r];
+        if (deleting) {
+          i--;
+          el.textContent = word.slice(0, i);
+          if (i === 0) { deleting = false; r = (r + 1) % roles.length; }
+          setTimeout(tick, 40);
+        } else {
+          const next = roles[r];
+          i++;
+          el.textContent = next.slice(0, i);
+          if (i === next.length) { deleting = true; setTimeout(tick, 2200); }
+          else setTimeout(tick, 75);
+        }
+      };
+      setTimeout(tick, 2600);
+    }
+
+    function setupExtensao() {
+      const entries = [...EXTENSAO].sort((a, b) => b.data.localeCompare(a.data));
+      const list = $("#extCommits");
+      const filtersEl = $("#extFilters");
+      const cmdFilter = $("#extCmdFilter");
+
+      // KPIs
+      const datas = entries.map(e => e.data).sort();
+      const tecnologias = new Set(entries.flatMap(e => e.tags || []));
+      const totalEntregas = entries.reduce((n, e) => n + (e.entregas?.length || 0), 0);
+      const kpis = [
+        { v: entries.length, l: "commits / entregas" },
+        { v: totalEntregas, l: "itens entregues" },
+        { v: tecnologias.size, l: "tecnologias usadas" },
+        { v: datas.length ? formatDate(datas[0]).slice(3) : "—", l: "início da atividade" }
+      ];
+      $("#extKpis").innerHTML = kpis.map(k =>
+        `<div class="panel kpi"><strong>${esc(k.v)}</strong><span>${esc(k.l)}</span></div>`).join("");
+
+      // filtros
+      const usados = ["todos", ...Object.keys(TIPOS).filter(t => entries.some(e => e.tipo === t))];
+      filtersEl.innerHTML = usados.map(t =>
+        `<button type="button" class="filter${t === "todos" ? " active" : ""}" data-filter="${t}" aria-pressed="${t === "todos"}">${t}</button>`).join("");
+
+      function render(filtro) {
+        const vis = filtro === "todos" ? entries : entries.filter(e => e.tipo === filtro);
+        cmdFilter.textContent = filtro === "todos" ? "" : `--grep="^${filtro}"`;
+
+        if (!vis.length) { list.innerHTML = `<li class="empty">nenhum commit encontrado.</li>`; return; }
+
+        list.innerHTML = vis.map((e, idx) => {
+          const tipo = TIPOS[e.tipo] || TIPOS.feat;
+          const isHead = entries[0] === e;
+          const links = (e.links || []).filter(l => l.url && !isPlaceholder(l.url));
+          const external = url => /^https?:/.test(url) ? ` target="_blank" rel="noopener"` : "";
+          return `
+            <li class="commit${isHead ? " head" : ""}" style="--c:${tipo.cor}">
+              <span class="node" aria-hidden="true"></span>
+              <div class="commit-body">
+                <div class="commit-line">
+                  <span class="hash">${shortHash(e.data + e.titulo)}</span>
+                  ${isHead ? `<span class="ref">(<b>HEAD → main</b>)</span>` : ""}
+                  <span><span class="type">${esc(tipo.label)}</span>(${esc(e.escopo)}):</span>
+                  <span class="msg">${esc(e.titulo)}</span>
+                </div>
+                <div class="commit-meta">${formatDate(e.data)} · Atividade de Extensão · Hipermídia e Multimídia</div>
+                ${e.descricao ? `<p class="commit-desc">${esc(e.descricao)}</p>` : ""}
+                ${e.tags?.length ? `<div class="tags">${e.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+                ${e.entregas?.length ? `
+                  <details${idx === 0 ? " open" : ""}>
+                    <summary>${e.entregas.length} ${e.entregas.length === 1 ? "alteração" : "alterações"}</summary>
+                    <ul class="diff">${e.entregas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+                  </details>` : ""}
+                ${links.length ? `<div class="links">${links.map(l =>
+                  `<a class="btn btn-sm" href="${esc(l.url)}"${external(l.url)}>${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
+              </div>
+            </li>`;
+        }).join("");
+      }
+
+      filtersEl.addEventListener("click", ev => {
+        const btn = ev.target.closest(".filter");
+        if (!btn) return;
+        filtersEl.querySelectorAll(".filter").forEach(b => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on);
+        });
+        render(btn.dataset.filter);
+      });
+
+      render("todos");
+    }
+
+    function setupProjects() {
+      const grid = $("#repoGrid");
+      const folder = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>`;
+
+      grid.innerHTML = PROJECTS.map(p => {
+        const link = publicLink(p.link);
+        return `
+          <article class="panel repo reveal">
+            <div class="repo-head">${folder}<span class="owner">alexandre /</span><span class="name">${esc(p.name)}</span><span class="vis">Public</span></div>
+            <p>${esc(p.description)}</p>
+            <div class="repo-snippet">${p.flow.map(esc).join(' <span class="arrow">→</span> ')}</div>
+            <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+            <div class="repo-foot" style="margin-top:16px">
+              <span class="lang"><i style="background:${LANG_COLORS[p.lang] || "#8b97a6"}"></i>${esc(p.lang)}</span>
+              <div class="repo-actions">
+                <button class="btn btn-sm" type="button" data-project="${p.id}">README</button>
+                ${link !== "#" ? `<a class="btn btn-sm" href="${esc(link)}" target="_blank" rel="noopener">código ↗</a>` : ""}
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function setupMedia() {
+      const grid = $("#mediaGrid");
+      grid.innerHTML = "";
+
+      // só mostra a galeria quando algum item tiver arquivo
+      const itens = CONFIG.media.filter(item => item.src);
+      $("#galeriaWrap").hidden = itens.length === 0;
+
+      itens.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "panel media-card reveal";
+
+        const preview = document.createElement("div");
+        preview.className = "media-preview";
+
+        if (item.type === "image" && item.src) {
+          const img = document.createElement("img");
+          img.src = item.src; img.alt = item.title; img.loading = "lazy";
+          preview.appendChild(img);
+        } else if (item.type === "video-drive" && drivePreviewUrl(item.src)) {
+          const iframe = document.createElement("iframe");
+          iframe.src = drivePreviewUrl(item.src); iframe.title = item.title;
+          iframe.allow = "autoplay"; iframe.allowFullscreen = true; iframe.loading = "lazy";
+          preview.appendChild(iframe);
+        } else if (item.type === "video" && item.src) {
+          const video = document.createElement("video");
+          video.controls = true; video.preload = "metadata"; video.src = item.src;
+          preview.appendChild(video);
+        } else {
+          preview.textContent = item.type === "image" ? "// imagem pendente" : "// vídeo pendente";
+        }
+
+        const caption = document.createElement("div");
+        caption.className = "caption";
+        caption.innerHTML = `<strong>${esc(item.title)}</strong><span>${esc(item.subtitle)}</span>`;
+
+        card.append(preview, caption);
+        grid.appendChild(card);
+      });
+    }
+
+    function setupProjectModal() {
+      const modal = $("#projectModal");
+      const close = $("#closeModal");
+      let lastFocus = null;
+
+      function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+        if (lastFocus) lastFocus.focus();
+      }
+
+      document.addEventListener("click", ev => {
+        const btn = ev.target.closest("[data-project]");
+        if (!btn) return;
+        const p = PROJECTS.find(x => x.id === btn.dataset.project);
+        if (!p) return;
+        lastFocus = btn;
+        $("#modalFile").textContent = `${p.name}/README.md`;
+        $("#modalTitle").textContent = p.name;
+        $("#modalContent").innerHTML = p.details;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        close.focus();
+      });
+
+      close.addEventListener("click", closeModal);
+      modal.addEventListener("click", ev => { if (ev.target === modal) closeModal(); });
+      document.addEventListener("keydown", ev => {
+        if (ev.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+    }
+
+    function setupQrCode() {
+      const dest = isPlaceholder(CONFIG.portfolioUrl) ? window.location.href : CONFIG.portfolioUrl;
+      $("#qrImage").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=" + encodeURIComponent(dest);
+    }
+
+    function setupActiveTab() {
+      const tabs = [...document.querySelectorAll(".tab")];
+      const byId = Object.fromEntries(tabs.map(t => [t.getAttribute("href").slice(1), t]));
+      const sections = [...document.querySelectorAll("section[id]")];
+      let lastId = null;
+
+      function update() {
+        const y = window.scrollY + 120;
+        let current = sections[0].id;
+        for (const s of sections) if (s.offsetTop <= y) current = s.id;
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1].id;
+        if (current === lastId) return;
+        lastId = current;
+        tabs.forEach(t => t.classList.remove("active"));
+        const tab = byId[current];
+        if (tab) {
+          tab.classList.add("active");
+          const bar = tab.parentElement;
+          if (bar.scrollWidth > bar.clientWidth) {
+            bar.scrollTo({ left: tab.offsetLeft - bar.clientWidth / 2 + tab.clientWidth / 2, behavior: "smooth" });
+          }
+        }
+      }
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (!ticking) { requestAnimationFrame(() => { update(); ticking = false; }); ticking = true; }
+      }, { passive: true });
+      update();
+    }
+
+    function setupReveal() {
+      const items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { items.forEach(i => i.classList.add("visible")); return; }
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      items.forEach(i => obs.observe(i));
+    }
+
+    $("#footerYear").textContent = new Date().getFullYear();
+    setupAudios();
+    setupJingle();
+    setupVideo();
+    setupLinks();
+    setupRoles();
+    setupExtensao();
+    setupProjects();
+    setupMedia();
+    setupProjectModal();
+    setupQrCode();
+    setupActiveTab();
+    setupReveal();
+  </script>
+
+  <!-- Jogo de corrida 3D: o código fica em Jogo/corrida.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js" defer></script>
+  <script src="Jogo/corrida.js" defer></script>
+</body>
+</html>
